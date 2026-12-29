@@ -1,0 +1,6 @@
+---
+import {posts} from '../posts';
+const list=await posts();
+---
+{list.slice(0,Astro.props.limit).map(({id,data})=><a class="entry" href={'/blog/'+id+'/'}>
+<time>{data.date.toISOString().slice(0,10)}</time>{data.title}<i>→</i></a>)}

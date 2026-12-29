@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import List from '../../components/List.astro';
+---
+<Base title="文章"><h2>文章</h2>
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css"/>
+<div id="search" style="margin:24px 0"></div>
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>if(window.PagefindUI)new PagefindUI({element:'#search',showSubResults:false,translations:{placeholder:'搜索文章'}})</script>
+<List/></Base>

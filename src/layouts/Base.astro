@@ -1,0 +1,19 @@
+---
+import '../style.css';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>{title} · weihyo.dev</title>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+</head>
+<body>
+<nav><a class="logo" href="/">weihyo<i>.dev</i></a><a href="/blog/">文章</a><a href="/projects/">项目</a><a href="/notes/">随笔</a><a href="/about/">关于</a><button id="theme" aria-label="切换昼夜">☾</button></nav>
+<main><slot/></main>
+<footer><a href="/">© weihyo</a><a href="/rss.xml">RSS ↗</a><a href="#">回到顶部 ↑</a></footer>
+<script>import '../theme.js';</script>
+</body></html>
