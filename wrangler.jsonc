@@ -1,0 +1,8 @@
+{
+  "name": "weihyo-dev",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "workers_dev": true
+}
