@@ -1,0 +1,10 @@
+---
+const projects=[
+ ['Ropy','跨平台剪贴板管理器','#d97844','M7 5H4v16h15V5h-3M8 3h7v4H8zM8 12h7M8 16h5'],
+ ['mdref','在命令行里查找 Markdown 引用','#368f86','M9 5H3v14h6m6 0h6V5h-6M8 12h8'],
+ ['mdlive.nvim','在 Neovim 里实时预览 Markdown','#8971b4','M3 5h18v14H3zM12 5v14M6 9l3 3-3 3M15 10h3m-3 4h2']
+];
+---
+{projects.map(([name,description,color,path])=><a class="row" href={'https://github.com/weihyo/'+name.toLowerCase()}>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={color} stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d={path}/></svg>
+<strong>{name}</strong><span>{description}</span><i>↗</i></a>)}

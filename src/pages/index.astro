@@ -1,16 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import List from '../components/List.astro';
+import Projects from '../components/Projects.astro';
 ---
 <Base title="湖畔手记">
-<canvas width="360" height="100" aria-label="湖边的像素小屋、松林与日落"></canvas>
+<figure>
+<canvas width="420" height="124" role="img" aria-label="松林里炊烟升起，橘猫沿着小屋前的木栈桥散步，湖面映着远山。"></canvas>
+<figcaption>
+<span id="clock"></span>
+<div role="group" aria-label="湖畔时光">
+{['自动','清晨','正午','黄昏','深夜'].map((label,i)=><button data-scene={i-1}>{label}</button>)}
+</div>
+<button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button>
+</figcaption>
+</figure>
+<div class="intro">
 <h1>Hi, I’m weihyo<i>.</i></h1>
 <p>永远保持好奇的创造者。喜欢用 Rust 做小工具，也喜欢拆开看看它们为什么慢。</p>
-<a href="https://github.com/weihyo" target="_blank" rel="noopener"><i>GitHub ↗</i></a>
+<p>最近在打磨 <a href="https://github.com/weihyo/ropy">Ropy</a>，一个跨平台的剪贴板管理器。</p>
+</div>
 <section><h2>最近手记</h2><a href="/blog/">全部文章 →</a></section>
 <List limit={3}/>
-<section id="code"><h2>开源项目</h2><small>OPEN SOURCE / 03</small></section>
-<a class=row href="https://github.com/weihyo/ropy"><strong>Ropy</strong><span>跨平台剪贴板管理器</span><i>↗</i></a>
-<a class=row href="https://github.com/weihyo/mdref"><strong>mdref</strong><span>在命令行里查找 Markdown 引用</span><i>↗</i></a>
-<a class=row href="https://github.com/weihyo/mdlive.nvim"><strong>mdlive.nvim</strong><span>给 Neovim 的 Markdown 实时预览</span><i>↗</i></a>
+<section><h2>开源项目</h2><a href="/projects/">查看项目 →</a></section>
+<Projects/>
+<script>import '../theme.js';</script>
 </Base>
