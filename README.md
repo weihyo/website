@@ -1,7 +1,30 @@
 # weihyo.dev
 
-Astro static blog preview. Use Node 24 and npm ci, then npm run dev.
-Add Markdown or MDX files under src/content/blog with title, date and tags.
-Run npm run build && npm run preview to test Pagefind search, RSS and the sitemap.
-Publish dist as static assets. Set SITE_URL at build time for a different host.
-Remove the noindex meta tag from Base.astro before public indexing.
+Astro static blog for the `weihyo-astro` Worker. The workers.dev deployment
+is a preview site and keeps `noindex` enabled.
+
+## Development
+
+Use Node.js 24. Run `npm ci` and then `npm run dev`.
+Write Markdown or MDX posts under `src/content/blog` with title, date and tags.
+The navigation avatar is served from [weihyo/images](https://github.com/weihyo/images/tree/main/website).
+Replace `website/avatar.jpg` there to update it.
+
+Run `npm run build` followed by `npm run preview` to check the static site,
+Pagefind search, RSS and sitemap. `SITE_URL` overrides the site's absolute
+URL at build time.
+
+## Cloudflare Workers Builds
+
+Connect `weihyo/website` to `weihyo-astro` with the repository root as the
+build directory. Use these dashboard settings with branch previews enabled.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` |
+
+Check the Cloudflare preview attached to each pull request before merging.
+A push to `main` updates [the stable preview](https://weihyo-astro.studentweis.workers.dev/).
