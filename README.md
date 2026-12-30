@@ -1,8 +1,9 @@
 # weihyo
 
 Astro personal site at [weihyo.dev](https://weihyo.dev/) on the `weihyo-astro`
-Worker. The apex domain is configured in `wrangler.jsonc`. The stable and
-per-commit workers.dev previews use an `X-Robots-Tag: noindex` header from
+Worker. The `weihyo.dev/*` route in `wrangler.jsonc` uses the existing proxied
+apex DNS records. Keep the Cloudflare proxy enabled for the route to work.
+The stable and per-commit workers.dev previews use an `X-Robots-Tag: noindex` header from
 `public/_headers`. Canonical links, robots.txt and the sitemap point to the
 production domain.
 

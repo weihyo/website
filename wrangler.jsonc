@@ -3,7 +3,7 @@
   "compatibility_date": "2025-06-01",
   "assets": {"directory": "./dist"},
   "routes": [
-    {"pattern": "weihyo.dev", "custom_domain": true}
+    {"pattern": "weihyo.dev/*", "zone_name": "weihyo.dev"}
   ],
   "workers_dev": true,
   "preview_urls": true,
