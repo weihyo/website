@@ -363,95 +363,7 @@ export function lake(canvas, phase) {
   const out = canvas.getContext('2d'),
     pixel = painter(out);
   const sparks = Array.from({ length: 38 }, () => [random(), random()]);
-  // Keep the blue coat visible against both sunlit water and the night sky.
-  const outline = '#28334c';
-  const coat = night ? '#859bc2' : '#6e85aa';
-  const shadeBlue = night ? '#53658c' : '#485d80';
-  const highlight = night ? '#c5d8f8' : '#aabbcf';
-  const white = night ? '#edf3ff' : '#fffdf3';
-  const pink = '#ed9697';
-  const eye = '#1b1b32';
-  function shorthair(t, sit, snack) {
-    // The paws sit on the top edge of the jetty.
-    pixel(-7, -1, 15, 2, '#1b18365c');
-    if (sit) {
-      pixel(-7, -8, 12, 8, outline);
-      pixel(-6, -8, 10, 7, coat);
-      pixel(-6, -5, 3, 4, shadeBlue);
-      pixel(-2, -8, 6, 5, white);
-      pixel(-2, -4, 2, 4, white);
-      pixel(2, -4, 2, 4, white);
-      pixel(-3, -2, 3, 2, white);
-      pixel(2, -2, 3, 2, white);
-      // Curled tail, darker along the underside.
-      pixel(-11, -4, 3, 3, outline);
-      pixel(-10, -3, 6, 3, outline);
-      pixel(-10, -4, 2, 2, highlight);
-      pixel(-9, -3, 5, 2, coat);
-      pixel(-8, -2, 4, 1, shadeBlue);
-    } else {
-      const stride = floor(t / 3) % 2;
-      const tail = round(sin(t / 4));
-      pixel(-8, -9, 15, 7, outline);
-      pixel(-7, -8, 13, 5, coat);
-      pixel(-6, -9, 10, 1, highlight);
-      pixel(-5, -4, 10, 2, white);
-      pixel(-11 + tail, -13, 3, 6, outline);
-      pixel(-10, -9, 4, 3, outline);
-      pixel(-10 + tail, -13, 2, 5, coat);
-      pixel(-10 + tail, -13, 2, 1, highlight);
-      pixel(-9, -9, 3, 2, coat);
-      for (const leg of [-7 + stride * 2, 4 - stride * 2]) {
-        pixel(leg, -4, 3, 3, shadeBlue);
-        pixel(leg, -2, 3, 2, white);
-      }
-    }
-    // Broad cheeks, small round ears, a white blaze and copper eyes.
-    out.save();
-    out.translate(sit ? 1 : 4, sit ? -18 : -15);
-    pixel(-6, 0, 3, 4, outline);
-    pixel(4, 0, 3, 4, outline);
-    pixel(-5, 1, 11, 10, outline);
-    pixel(-6, 3, 13, 7, outline);
-    pixel(-7, 5, 15, 4, outline);
-    pixel(-4, 10, 9, 2, outline);
-    pixel(-5, 1, 2, 3, coat);
-    pixel(4, 1, 2, 3, coat);
-    pixel(-5, 2, 1, 2, pink);
-    pixel(5, 2, 1, 2, pink);
-    pixel(-4, 2, 9, 8, coat);
-    pixel(-5, 4, 11, 5, coat);
-    pixel(-6, 5, 13, 3, coat);
-    pixel(-3, 2, 7, 1, highlight);
-    pixel(-6, 7, 13, 2, shadeBlue);
-    pixel(0, 3, 1, 6, white);
-    pixel(-1, 6, 3, 4, white);
-    pixel(-2, 8, 5, 3, white);
-    pixel(-5, 9, 11, 1, white);
-    pixel(-4, 10, 9, 1, white);
-    pixel(-2, 11, 5, 1, white);
-    for (const x of [-4, 3]) {
-      if (snack || (t + 3) % 47 === 0) pixel(x, 6, 2, 1, eye);
-      else {
-        pixel(x, 5, 2, 3, eye);
-        pixel(x, 7, 2, 1, '#ffbe59');
-      }
-    }
-    pixel(-1, 8, 3, 1, pink);
-    pixel(0, 9, 1, 1, '#764254');
-    out.restore();
-    if (snack) {
-      pixel(6, -3, 8, 3, '#913750');
-      pixel(7, -5, 6, 3, '#ffad35');
-      pixel(8, -5, 4, 1, white);
-      pixel(-1, -26, 2, 1, '#ff6574');
-      pixel(2, -26, 2, 1, '#ff6574');
-      pixel(-1, -25, 5, 1, '#ff6574');
-      pixel(0, -24, 3, 1, '#ff6574');
-      pixel(1, -23, 1, 1, '#ff6574');
-    }
-  }
-  function paint(t, snack) {
+  return function paint(t) {
     out.drawImage(buffer, 0, 0);
     sparks.forEach(([u, v], i) => {
       if (sin(t * 0.16 + i) > 0.05) {
@@ -482,16 +394,5 @@ export function lake(canvas, phase) {
         pixel(x - 3, y - 1 - flap, 1, 1, ink);
         pixel(x + 3, y - 1 - flap, 1, 1, ink);
       }
-    const cycle = (t + 84) % 310;
-    const progress = min(1, cycle / 84, max(0, (239 - cycle) / 84));
-    const x = round(dock + 9 + progress * (xEnd - dock - 16));
-    const sit = progress === 1 || progress === 0 || snack;
-    out.save();
-    out.translate(x, deck);
-    out.scale(cycle >= 155 ? -1 : 1, 1);
-    shorthair(t, sit, snack);
-    out.restore();
-    return x;
-  }
-  return { paint, deck };
+  };
 }

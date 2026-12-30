@@ -5,7 +5,6 @@ const menu = document.querySelector('#scenes');
 const scene = document.querySelector('#scene');
 const phase = document.querySelector('#phase');
 const pause = document.querySelector('#pause');
-const cat = document.querySelector('#cat');
 const choices = [...menu.querySelectorAll('[data-scene]')];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let stopped = motion.matches;
@@ -14,19 +13,13 @@ let selected = skies.indexOf(new URL(location.href).searchParams.get('scene'));
 let current,
   frame = 0,
   timer,
-  artwork,
-  treat;
+  paint;
 const icons = [
   'M1 12h14M3 14h10M4 10a4 4 0 0 1 8 0M8 2v2M2 4l1.5 1.5M14 4l-1.5 1.5',
   'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 1v2m0 10v2M1 8h2m10 0h2M3 3l1 1m8 8 1 1M3 13l1-1m8-8 1-1',
   'M1 11h14M4 14h8M4 11a4 4 0 0 1 8 0M8 1v4m-2-2 2 2 2-2',
   'M14 10A6 6 0 0 1 6 2a6 6 0 0 0 8 8M12 2v3m-1.5-1.5h3',
 ];
-function paint() {
-  const x = artwork.paint(frame, !!treat);
-  cat.style.left = (x / canvas.width) * 100 + '%';
-  cat.style.top = ((artwork.deck - 9) / canvas.height) * 100 + '%';
-}
 function sync() {
   const hour = new Date().getHours();
   const auto = hour < 5 || hour >= 20 ? 3 : hour < 9 ? 0 : hour < 16 ? 1 : 2;
@@ -36,8 +29,8 @@ function sync() {
   if (width !== canvas.width || next !== current) {
     current = next;
     canvas.width = width;
-    artwork = lake(canvas, current);
-    paint();
+    paint = lake(canvas, current);
+    paint(frame);
   }
   phase.textContent = choices[current + 1].textContent;
   scene.title = (selected === -1 ? '跟随本地时间 · ' : '') + phase.textContent + '，切换湖景';
@@ -82,22 +75,13 @@ function play() {
   pause.querySelector('path').setAttribute('d', stopped ? 'M2 1l9 5-9 5z' : 'M2 1h3v10H2zm5 0h3v10H7z');
   if (!stopped && !document.hidden)
     timer = setInterval(() => {
-      if (!treat && !cat.matches(':focus-visible')) frame++;
-      paint();
+      paint?.(++frame);
     }, 125);
 }
 pause.onclick = () => {
   expand(false);
   stopped = !stopped;
   play();
-};
-cat.onclick = () => {
-  clearTimeout(treat);
-  treat = setTimeout(() => {
-    treat = undefined;
-    paint();
-  }, 2500);
-  paint();
 };
 motion.onchange = () => {
   stopped = motion.matches;

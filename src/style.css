@@ -113,7 +113,6 @@ section a:hover,
 }
 nav,
 footer,
-.logo,
 section,
 .row,
 .entry,
@@ -131,7 +130,7 @@ footer {
 nav {
   height: 94px;
 }
-nav a:not(.logo) {
+nav a {
   padding-block: 10px;
 }
 .logo {
@@ -140,13 +139,6 @@ nav a:not(.logo) {
   font-weight: 730;
   font-size: 22px;
   letter-spacing: -1px;
-  gap: 9px;
-}
-.logo img {
-  transition: transform 0.22s;
-}
-.logo:hover img {
-  transform: rotate(-9deg);
 }
 #theme {
   display: grid;
@@ -253,16 +245,6 @@ canvas {
   content: '✓';
   float: right;
   color: #ffc686;
-}
-#cat {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-}
-#cat:focus-visible {
-  outline-color: white;
 }
 .intro {
   margin: 40px 0 0;
@@ -501,11 +483,6 @@ pre {
   }
   .logo {
     font-size: 19px;
-    gap: 6px;
-  }
-  .logo img {
-    width: 32px;
-    height: auto;
   }
   #theme {
     margin-left: -8px;
@@ -593,10 +570,6 @@ pre {
   }
   .logo {
     font-size: 17px;
-    gap: 3px;
-  }
-  .logo img {
-    width: 26px;
   }
   #scenes button {
     padding-block: 7px;
