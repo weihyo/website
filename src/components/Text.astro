@@ -1,0 +1,7 @@
+---
+import type { Translation } from '../i18n';
+
+interface Props { value: Translation }
+const { value: [zh, en] } = Astro.props;
+---
+<span data-en={en}>{zh}</span>

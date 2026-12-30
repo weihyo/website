@@ -12,6 +12,11 @@ Replace `website/avatar.jpg` there to update it.
 Run `npm run build` followed by `npm run preview` to check the site and sitemap. `SITE_URL` overrides the site's absolute
 URL at build time.
 
+The site uses the same three URLs for Chinese and English. Edit the translation
+pairs in `src/i18n.ts` (Chinese first). Astro renders Chinese by default.
+The language button swaps text and accessible labels in place and stores the
+preference in `localStorage` under `language`.
+
 The blog, notes and feed templates live in `src/drafts/`, outside the published
 routes. Sample Markdown in `src/content/blog/` stays unpublished. Before
 enabling writing, review those examples, restore the relevant templates to

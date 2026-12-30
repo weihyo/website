@@ -1,4 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Text from '../components/Text.astro';
+import { copy as t } from '../i18n';
 ---
-<Base title="关于"><article><h1>Hi, I’m <em>weihyo</em><i>.</i></h1><p><strong>永远保持好奇。</strong></p><p>我喜欢做自己每天都会用的小工具，从管理剪贴板的 Ropy，到检查 Markdown 引用的 mdref。</p><a href="https://github.com/weihyo"><i>GitHub ↗</i></a></article></Base>
+<Base page="about">
+  <article>
+    <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
+    <p><strong><Text value={t.motto} /></strong></p>
+    <p><Text value={t.bio} /></p>
+    <a href="https://github.com/weihyo"><i>GitHub ↗</i></a>
+  </article>
+</Base>

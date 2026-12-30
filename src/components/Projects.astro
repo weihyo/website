@@ -1,10 +1,14 @@
 ---
-const projects=[
-  ['Ropy','让复制过的文字和图片随时找得到。','Rust · GPUI'],
-  ['mdref','在命令行里查找 Markdown 链接和引用。','Rust · CLI'],
-  ['mdlive.nvim','在 Neovim 里边写边预览 Markdown。','Lua · Neovim']
-];
-const {detail=false}=Astro.props;
+import Text from './Text.astro';
+import { copy as t } from '../i18n';
+
+interface Props { detail?: boolean }
+const { detail = false } = Astro.props;
+const projects = [
+  ['Ropy', t.ropy, 'Rust · GPUI'],
+  ['mdref', t.mdref, 'Rust · CLI'],
+  ['mdlive.nvim', t.mdlive, 'Lua · Neovim'],
+] as const;
 ---
 <div class="projects">
 {projects.map(([name,description,stack],idx)=><a class="row" href={'https://github.com/weihyo/'+name.toLowerCase()}>
@@ -31,7 +35,7 @@ const {detail=false}=Astro.props;
       <path fill="#a6d7bb" d="M14 10h5v1h-5zm0 2h3v1h-3zm0 2h4v1h-4z"/>
     </g>}
   </svg>
-  <div><strong>{name}</strong><span>{description}</span>{detail&&<small>{stack}</small>}</div>
+  <div><strong>{name}</strong><Text value={description} />{detail&&<small>{stack}</small>}</div>
   <i>↗</i>
 </a>)}
 </div>
