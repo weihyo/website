@@ -4,24 +4,30 @@ import List from '../components/List.astro';
 import Projects from '../components/Projects.astro';
 ---
 <Base title="湖畔手记">
-<figure>
-<canvas width="420" height="124" role="img" aria-label="松林里炊烟升起，橘猫沿着小屋前的木栈桥散步，湖面映着远山。"></canvas>
-<figcaption>
-<span id="clock"></span>
-<div role="group" aria-label="湖畔时光">
-{['自动','清晨','正午','黄昏','深夜'].map((label,i)=><button data-scene={i-1}>{label}</button>)}
-</div>
-<button id="pause" aria-label="暂停动画" title="暂停动画">Ⅱ</button>
-</figcaption>
-</figure>
-<div class="intro">
-<h1>Hi, I’m weihyo<i>.</i></h1>
-<p>永远保持好奇的创造者。喜欢用 Rust 做小工具，也喜欢拆开看看它们为什么慢。</p>
-<p>最近在打磨 <a href="https://github.com/weihyo/ropy">Ropy</a>，一个跨平台的剪贴板管理器。</p>
-</div>
-<section><h2>最近手记</h2><a href="/blog/">全部文章 →</a></section>
-<List limit={3}/>
-<section><h2>开源项目</h2><a href="/projects/">查看项目 →</a></section>
-<Projects/>
-<script>import '../theme.js';</script>
+  <figure>
+    <canvas width="480" height="154" role="img" aria-label="山间湖泊、松林和小木屋，橘猫在栈桥上散步。"></canvas>
+    <button id="cat" aria-label="给猫咪一块烤红薯" title="给猫咪一块烤红薯"></button>
+    <div class="controls">
+      <button id="scene" aria-expanded="false" aria-controls="scenes">
+        <svg viewBox="0 0 16 16" width="16" height="16" stroke="currentColor" fill="none" stroke-linecap="round" aria-hidden="true"><path id="sky"/></svg>
+        <span id="phase">自动</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </button>
+      <button id="pause" aria-label="暂停动画" title="暂停动画">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zm5 0h3v10H7z"/></svg>
+      </button>
+      <div role="group" id="scenes" aria-label="选择湖景" hidden>
+        {['跟随本地时间','清晨','正午','黄昏','深夜'].map((label,i)=><button data-scene={i-1}>{label}</button>)}
+      </div>
+    </div>
+  </figure>
+  <div class="intro">
+    <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
+    <p>喜欢用 Rust 做小工具，偶尔写写折腾的过程。</p>
+    <p>最近在打磨 <a href="https://github.com/weihyo/ropy">Ropy</a>，一个跨平台的剪贴板管理器。</p>
+  </div>
+  <section><h2>最近手记</h2><a href="/blog/">全部文章 <span>→</span></a></section>
+  <List limit={3}/>
+  <section><h2>开源项目</h2><a href="/projects/">查看项目 <span>→</span></a></section>
+  <Projects/>
+  <script>import '../theme.js';</script>
 </Base>
