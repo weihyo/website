@@ -1,8 +1,8 @@
 {
-  "name": "weihyo-dev",
+  "name": "weihyo-astro",
   "compatibility_date": "2025-06-01",
-  "assets": {
-    "directory": "./public"
-  },
-  "workers_dev": true
+  "assets": {"directory": "./dist"},
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
 }

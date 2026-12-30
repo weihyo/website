@@ -1,0 +1,43 @@
+---
+import '../style.css';
+const {title}=Astro.props;
+const links=[['blog','文章'],['projects','项目'],['notes','随笔'],['about','关于']];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex"/>
+<title>{title} · weihyo.dev</title>
+<link rel="icon" type="image/svg+xml" href="/lake.svg"/>
+<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+<script is:inline>
+try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode")==="dark")} catch {}
+</script>
+</head>
+<body id="top">
+<nav aria-label="主导航">
+  <a class="logo" href="/" aria-label="weihyo 首页">
+    <img src="https://raw.githubusercontent.com/weihyo/images/main/website/avatar.jpg"
+      width="36" height="36" alt="" referrerpolicy="no-referrer" onerror="this.hidden = true" />
+    weihyo
+  </a>
+  {links.map(([path,name])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'page':undefined}>{name}</a>)}
+  <button id="theme" aria-label="切换网页明暗模式" title="切换网页明暗模式">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11ZM18 3v4m-2-2h4"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</nav>
+<main><slot/></main>
+<footer><span>© {new Date().getFullYear()} weihyo</span><a href="https://github.com/weihyo">GitHub ↗</a><a href="/rss.xml">RSS ↗</a><a href="#top">回顶部 ↑</a></footer>
+<script>
+const theme=document.querySelector('#theme')!;
+theme.addEventListener('click',()=>{
+ const dark=document.documentElement.classList.toggle('dark');
+ try{localStorage.setItem('mode',dark?'dark':'light')}catch{}
+});
+</script>
+</body></html>

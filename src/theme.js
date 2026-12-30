@@ -1,0 +1,97 @@
+import { lake } from './lake.js';
+const canvas = document.querySelector('canvas');
+const control = document.querySelector('.controls');
+const menu = document.querySelector('#scenes');
+const scene = document.querySelector('#scene');
+const phase = document.querySelector('#phase');
+const pause = document.querySelector('#pause');
+const choices = [...menu.querySelectorAll('[data-scene]')];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let stopped = motion.matches;
+const skies = ['dawn', 'day', 'sunset', 'night'];
+let selected = skies.indexOf(new URL(location.href).searchParams.get('scene'));
+let current,
+  frame = 0,
+  timer,
+  paint;
+const icons = [
+  'M1 12h14M3 14h10M4 10a4 4 0 0 1 8 0M8 2v2M2 4l1.5 1.5M14 4l-1.5 1.5',
+  'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 1v2m0 10v2M1 8h2m10 0h2M3 3l1 1m8 8 1 1M3 13l1-1m8-8 1-1',
+  'M1 11h14M4 14h8M4 11a4 4 0 0 1 8 0M8 1v4m-2-2 2 2 2-2',
+  'M14 10A6 6 0 0 1 6 2a6 6 0 0 0 8 8M12 2v3m-1.5-1.5h3',
+];
+function sync() {
+  const hour = new Date().getHours();
+  const auto = hour < 5 || hour >= 20 ? 3 : hour < 9 ? 0 : hour < 16 ? 1 : 2;
+  const next = selected < 0 ? auto : selected;
+  const width = Math.round((canvas.clientWidth / canvas.clientHeight) * canvas.height);
+  if (!width || !Number.isFinite(width)) return;
+  if (width !== canvas.width || next !== current) {
+    current = next;
+    canvas.width = width;
+    paint = lake(canvas, current);
+    paint(frame);
+  }
+  phase.textContent = choices[current + 1].textContent;
+  scene.title = (selected === -1 ? '跟随本地时间 · ' : '') + phase.textContent + '，切换湖景';
+  document.querySelector('#sky').setAttribute('d', icons[current]);
+  choices.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.scene === selected)));
+}
+function expand(open) {
+  menu.hidden = !open;
+  scene.setAttribute('aria-expanded', String(open));
+  if (open) menu.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+}
+scene.onclick = () => expand(menu.hidden);
+choices.forEach(
+  (b) =>
+    (b.onclick = () => {
+      selected = +b.dataset.scene;
+      const url = new URL(location.href);
+      if (selected < 0) url.searchParams.delete('scene');
+      else url.searchParams.set('scene', skies[selected]);
+      history.replaceState(history.state, '', url);
+      sync();
+      expand(false);
+      scene.focus({ preventScroll: true });
+    }),
+);
+document.addEventListener('pointerdown', (e) => {
+  if (!control.contains(e.target)) expand(false);
+});
+document.addEventListener('focusin', (e) => {
+  if (!control.contains(e.target)) expand(false);
+});
+control.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    expand(false);
+    scene.focus({ preventScroll: true });
+  }
+});
+function play() {
+  clearInterval(timer);
+  pause.title = stopped ? '播放动画' : '暂停动画';
+  pause.setAttribute('aria-label', pause.title);
+  pause.querySelector('path').setAttribute('d', stopped ? 'M2 1l9 5-9 5z' : 'M2 1h3v10H2zm5 0h3v10H7z');
+  if (!stopped && !document.hidden)
+    timer = setInterval(() => {
+      paint?.(++frame);
+    }, 125);
+}
+pause.onclick = () => {
+  expand(false);
+  stopped = !stopped;
+  play();
+};
+motion.onchange = () => {
+  stopped = motion.matches;
+  play();
+};
+document.addEventListener('visibilitychange', () => {
+  sync();
+  play();
+});
+new ResizeObserver(sync).observe(canvas);
+sync();
+play();
+setInterval(sync, 30000);

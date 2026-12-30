@@ -1,0 +1,16 @@
+---
+import {posts} from '../posts';
+const list=await posts();
+const {limit}=Astro.props;
+const items=list.slice(0,limit);
+const iso=(d:Date)=>d.toISOString().slice(0,10);
+---
+<div class:list={['entries',{archive:!limit}]}>
+{items.map(({id,data},n)=><>
+  {!limit && items[n-1]?.data.date.getUTCFullYear()!==data.date.getUTCFullYear() && <h3>{data.date.getUTCFullYear()}</h3>}
+  <a class="entry" href={'/blog/'+id+'/'}>
+    <span>{data.title}</span>
+    <time datetime={iso(data.date)}>{iso(data.date).slice(limit && data.date.getUTCFullYear()!==new Date().getUTCFullYear()?0:5).replaceAll('-','.')}</time>
+  </a>
+</>)}
+</div>

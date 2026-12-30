@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import {render} from 'astro:content';
+import {posts} from '../../posts';
+export async function getStaticPaths(){
+  return (await posts()).map(post=>({params:{id:post.id},props:{post}}));
+}
+const {post}=Astro.props;
+const {Content}=await render(post);
+---
+<Base title={post.data.title}><article data-pagefind-body>
+<a data-pagefind-ignore href="/blog/">← 全部文章</a>
+<h1>{post.data.title}</h1>
+<small data-pagefind-ignore>{post.data.date.toISOString().slice(0,10)} · {post.data.tags.join(' / ')}</small>
+<Content/>
+</article></Base>

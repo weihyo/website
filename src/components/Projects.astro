@@ -1,0 +1,37 @@
+---
+const projects=[
+  ['Ropy','让复制过的文字和图片随时找得到。','Rust · GPUI'],
+  ['mdref','在命令行里查找 Markdown 链接和引用。','Rust · CLI'],
+  ['mdlive.nvim','在 Neovim 里边写边预览 Markdown。','Lua · Neovim']
+];
+const {detail=false}=Astro.props;
+---
+<div class="projects">
+{projects.map(([name,description,stack],idx)=><a class="row" href={'https://github.com/weihyo/'+name.toLowerCase()}>
+  <svg width="36" height="36" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+    {idx===0 && <g>
+      <path fill="#773d27" d="M3 4h6V2h6v2h6v18H3z"/>
+      <path fill="#ed8c44" d="M4 5h16v16H4z"/>
+      <path fill="#fdf1d9" d="M6 7h12v12H6z"/>
+      <path fill="#b35025" d="M7 4h10v4H7z"/><path fill="#ffc878" d="M8 5h8v2H8zm2-2h4v2h-4z"/>
+      <path fill="#ac6743" d="M8 10h7v1H8zm0 3h8v1H8zm0 3h5v1H8z"/>
+    </g>}
+    {idx===1 && <g>
+      <path fill="#254a49" d="M2 6h2V4h17v13h1v3H2z"/>
+      <path fill="#fdf4d6" d="M4 16h16v3H4z"/>
+      <path fill="#429782" d="M3 6h2V5h15v10H5v1H3z"/>
+      <path fill="#84c4a7" d="M5 5h1v10H5z"/><path fill="#eff5cb" d="M9 8h9v1H9zm0 3h6v1H9z"/>
+      <path fill="#e89a44" d="M15 16h3v6h-1v-1h-1v1h-1z"/>
+    </g>}
+    {idx===2 && <g>
+      <path fill="#41395c" d="M1 4h22v16H1z"/>
+      <path fill="#8873c0" d="M2 5h20v14H2z"/><path fill="#292843" d="M3 8h18v10H3z"/>
+      <path fill="#f3d5a0" d="M4 6h1v1H4zm2 0h1v1H6zm2 0h1v1H8z"/>
+      <path fill="#d6c9ff" d="M5 10h1v1H5zm1 1h1v1H6zm1 1h1v1H7zm-1 1h1v1H6zm-1 1h1v1H5zm4 0h3v1H9z"/>
+      <path fill="#a6d7bb" d="M14 10h5v1h-5zm0 2h3v1h-3zm0 2h4v1h-4z"/>
+    </g>}
+  </svg>
+  <div><strong>{name}</strong><span>{description}</span>{detail&&<small>{stack}</small>}</div>
+  <i>↗</i>
+</a>)}
+</div>
