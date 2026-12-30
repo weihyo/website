@@ -10,7 +10,7 @@ const links=[['blog','文章'],['projects','项目'],['notes','随笔'],['about'
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex"/>
 <title>{title} · weihyo.dev</title>
-<link rel="icon" type="image/svg+xml" href="/cat.svg"/>
+<link rel="icon" type="image/svg+xml" href="/cat.svg?v=blue-white"/>
 <link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
 <script is:inline>
 try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode")==="dark")} catch {}
@@ -18,7 +18,7 @@ try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode
 </head>
 <body id="top">
 <nav aria-label="主导航">
-  <a class="logo" href="/" aria-label="weihyo 首页"><img src="/cat.svg" width="37" height="35" alt=""/>weihyo</a>
+  <a class="logo" href="/" aria-label="weihyo 首页"><img src="/cat.svg?v=blue-white" width="37" height="35" alt=""/>weihyo</a>
   {links.map(([path,name])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'page':undefined}>{name}</a>)}
   <button id="theme" aria-label="切换网页明暗模式" title="切换网页明暗模式">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">

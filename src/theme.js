@@ -25,7 +25,7 @@ const icons = [
 function paint() {
   const x = artwork.paint(frame, !!treat);
   cat.style.left = (x / canvas.width) * 100 + '%';
-  cat.style.top = ((artwork.deck - 7) / canvas.height) * 100 + '%';
+  cat.style.top = ((artwork.deck - 9) / canvas.height) * 100 + '%';
 }
 function sync() {
   const hour = new Date().getHours();
