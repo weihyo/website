@@ -2,6 +2,9 @@
   "name": "weihyo-astro",
   "compatibility_date": "2025-06-01",
   "assets": {"directory": "./dist"},
+  "routes": [
+    {"pattern": "weihyo.dev", "custom_domain": true}
+  ],
   "workers_dev": true,
   "preview_urls": true,
   "previews": {}
