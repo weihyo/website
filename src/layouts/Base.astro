@@ -14,7 +14,7 @@ const title = heading ? heading.map(text => text + ' · weihyo') : ['weihyo'];
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="robots" content="noindex"/>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 <title data-zh={title[0]} data-en={title[1]}>{title[0]}</title>
 <link rel="icon" type="image/svg+xml" href="/lake.svg"/>
 <script is:inline>

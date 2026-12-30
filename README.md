@@ -1,7 +1,10 @@
 # weihyo
 
-Astro personal site for the `weihyo-astro` Worker. The workers.dev deployment
-is a preview site and keeps `noindex` enabled.
+Astro personal site at [weihyo.dev](https://weihyo.dev/) on the `weihyo-astro`
+Worker. The apex domain is configured in `wrangler.jsonc`. The stable and
+per-commit workers.dev previews use an `X-Robots-Tag: noindex` header from
+`public/_headers`. Canonical links, robots.txt and the sitemap point to the
+production domain.
 
 ## Development
 
@@ -39,4 +42,5 @@ If a build succeeds but the PR has no link, check both switches.
 Anyone with a preview URL can view the generated pages, so keep private
 drafts out of the build. Check the preview on each pull request before merging.
 
-A push to `main` updates [the stable preview](https://weihyo-astro.studentweis.workers.dev/).
+A push to `main` deploys [the live site](https://weihyo.dev/) and
+[the stable preview](https://weihyo-astro.studentweis.workers.dev/).
