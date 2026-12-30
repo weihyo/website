@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import List from '../components/List.astro';
 import Projects from '../components/Projects.astro';
 ---
-<Base title="湖畔手记">
+<Base>
   <figure>
     <canvas width="480" height="154" role="img" aria-label="远山和松林倒映在湖中，小木屋旁的栈桥伸向湖面。"></canvas>
     <div class="controls">
@@ -21,11 +20,9 @@ import Projects from '../components/Projects.astro';
   </figure>
   <div class="intro">
     <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
-    <p>喜欢用 Rust 做小工具，偶尔写写折腾的过程。</p>
+    <p>喜欢用 Rust 做自己每天都会用的小工具。</p>
     <p>最近在打磨 <a href="https://github.com/weihyo/ropy">Ropy</a>，一个跨平台的剪贴板管理器。</p>
   </div>
-  <section><h2>最近手记</h2><a href="/blog/">全部文章 <span>→</span></a></section>
-  <List limit={3}/>
   <section><h2>开源项目</h2><a href="/projects/">查看项目 <span>→</span></a></section>
   <Projects/>
   <script>import '../theme.js';</script>

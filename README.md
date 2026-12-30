@@ -1,18 +1,21 @@
-# weihyo.dev
+# weihyo
 
-Astro static blog for the `weihyo-astro` Worker. The workers.dev deployment
+Astro personal site for the `weihyo-astro` Worker. The workers.dev deployment
 is a preview site and keeps `noindex` enabled.
 
 ## Development
 
 Use Node.js 24. Run `npm ci` and then `npm run dev`.
-Write Markdown or MDX posts under `src/content/blog` with title, date and tags.
 The navigation avatar is served from [weihyo/images](https://github.com/weihyo/images/tree/main/website).
 Replace `website/avatar.jpg` there to update it.
 
-Run `npm run build` followed by `npm run preview` to check the static site,
-Pagefind search, RSS and sitemap. `SITE_URL` overrides the site's absolute
+Run `npm run build` followed by `npm run preview` to check the site and sitemap. `SITE_URL` overrides the site's absolute
 URL at build time.
+
+The blog, notes and feed templates live in `src/drafts/`, outside the published
+routes. Sample Markdown in `src/content/blog/` stays unpublished. Before
+enabling writing, review those examples, restore the relevant templates to
+`src/pages/` and add Pagefind back to the build after `astro build`.
 
 ## Cloudflare Workers Builds
 

@@ -1,7 +1,7 @@
 ---
 import '../style.css';
-const {title}=Astro.props;
-const links=[['blog','文章'],['projects','项目'],['notes','随笔'],['about','关于']];
+const { title } = Astro.props;
+const links = [['projects', '项目'], ['about', '关于']];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -9,9 +9,8 @@ const links=[['blog','文章'],['projects','项目'],['notes','随笔'],['about'
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex"/>
-<title>{title} · weihyo.dev</title>
+<title>{title ? `${title} · weihyo` : 'weihyo'}</title>
 <link rel="icon" type="image/svg+xml" href="/lake.svg"/>
-<link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
 <script is:inline>
 try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode")==="dark")} catch {}
 </script>
@@ -32,7 +31,7 @@ try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode
   </button>
 </nav>
 <main><slot/></main>
-<footer><span>© {new Date().getFullYear()} weihyo</span><a href="https://github.com/weihyo">GitHub ↗</a><a href="/rss.xml">RSS ↗</a><a href="#top">回顶部 ↑</a></footer>
+<footer><span>© {new Date().getFullYear()} weihyo</span><a href="https://github.com/weihyo">GitHub ↗</a><a href="#top">回顶部 ↑</a></footer>
 <script>
 const theme=document.querySelector('#theme')!;
 theme.addEventListener('click',()=>{
