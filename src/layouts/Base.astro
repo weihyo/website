@@ -18,7 +18,11 @@ try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode
 </head>
 <body id="top">
 <nav aria-label="主导航">
-  <a class="logo" href="/" aria-label="weihyo 首页">weihyo</a>
+  <a class="logo" href="/" aria-label="weihyo 首页">
+    <img src="https://raw.githubusercontent.com/weihyo/images/main/website/avatar.jpg"
+      width="36" height="36" alt="" referrerpolicy="no-referrer" onerror="this.hidden = true" />
+    weihyo
+  </a>
   {links.map(([path,name])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'page':undefined}>{name}</a>)}
   <button id="theme" aria-label="切换网页明暗模式" title="切换网页明暗模式">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">

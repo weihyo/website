@@ -16,5 +16,8 @@
     "@fontsource-variable/newsreader": "6.0.2",
     "astro": "7.5.4",
     "pagefind": "1.6.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
