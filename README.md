@@ -26,5 +26,9 @@ build directory. Use these dashboard settings with branch previews enabled.
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler preview` |
 
-Check the Cloudflare preview attached to each pull request before merging.
+Enable the worker's **Preview URL** under Domains as well as preview builds.
+If a build succeeds but the PR has no link, check both switches.
+Anyone with a preview URL can view the generated pages, so keep private
+drafts out of the build. Check the preview on each pull request before merging.
+
 A push to `main` updates [the stable preview](https://weihyo-astro.studentweis.workers.dev/).
