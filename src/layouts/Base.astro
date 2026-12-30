@@ -1,7 +1,13 @@
 ---
 import '../style.css';
-const { title } = Astro.props;
-const links = [['projects', '项目'], ['about', '关于']];
+import Text from '../components/Text.astro';
+import { copy as t, label } from '../i18n';
+
+interface Props { page: 'home' | 'projects' | 'about' }
+const { page } = Astro.props;
+const links = ['projects', 'about'] as const;
+const heading = page === 'projects' ? t.openSource : page === 'about' ? t.about : null;
+const title = heading ? heading.map(text => text + ' · weihyo') : ['weihyo'];
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -9,21 +15,37 @@ const links = [['projects', '项目'], ['about', '关于']];
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex"/>
-<title>{title ? `${title} · weihyo` : 'weihyo'}</title>
+<title data-zh={title[0]} data-en={title[1]}>{title[0]}</title>
 <link rel="icon" type="image/svg+xml" href="/lake.svg"/>
 <script is:inline>
-try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode")==="dark")} catch {}
+try {
+  if (localStorage.getItem('mode') === 'dark') document.documentElement.classList.add('dark');
+  if (localStorage.getItem('language') === 'en') {
+    document.documentElement.lang = 'en';
+    const title = document.querySelector('title[data-en]');
+    if (title) document.title = title.dataset.en;
+  }
+} catch {}
 </script>
 </head>
 <body id="top">
-<nav aria-label="主导航">
-  <a class="logo" href="/" aria-label="weihyo 首页">
+<nav {...label(t.nav)}>
+  <a class="logo" href="/" {...label(t.home)}>
     <img src="https://raw.githubusercontent.com/weihyo/images/main/website/avatar.jpg"
       width="36" height="36" alt="" referrerpolicy="no-referrer" onerror="this.hidden = true" />
     weihyo
   </a>
-  {links.map(([path,name])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'page':undefined}>{name}</a>)}
-  <button id="theme" aria-label="切换网页明暗模式" title="切换网页明暗模式">
+  {links.map(key => (
+    <a href={`/${key}/`} aria-current={page === key ? 'page' : undefined}><Text value={t[key]} /></a>
+  ))}
+  <button id="language" type="button" lang="en" hidden
+    title={t.switchLanguage[0]} {...label(t.switchLanguage)}>
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 5h12M8 2v3m3 0c0 5-4 10-9 12m3-9c1.2 3.3 3.1 5.6 6 7m1 6 5-12 5 12m-8.3-4h6.6" />
+    </svg>
+    <Text value={t.language} />
+  </button>
+  <button id="theme" {...label(t.theme)} title={t.theme[0]}>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
       <path class="moon" d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11ZM18 3v4m-2-2h4"/>
       <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -31,7 +53,41 @@ try {document.documentElement.classList.toggle("dark",localStorage.getItem("mode
   </button>
 </nav>
 <main><slot/></main>
-<footer><span>© {new Date().getFullYear()} weihyo</span><a href="https://github.com/weihyo">GitHub ↗</a><a href="#top">回顶部 ↑</a></footer>
+<footer><span>© {new Date().getFullYear()} weihyo</span><a href="https://github.com/weihyo">GitHub ↗</a><a href="#top"><Text value={t.top} /> ↑</a></footer>
+<script is:inline>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('language');
+  // Capture the server-rendered Chinese text before applying the saved preference.
+  const texts = Array.from(document.querySelectorAll('[data-en]'), el => [el, el.dataset.zh ?? el.textContent]);
+  const labels = Array.from(document.querySelectorAll('[data-label-en]'), el => [el, el.getAttribute('aria-label')]);
+
+  function applyLanguage(lang) {
+    const english = lang === 'en';
+    root.lang = lang;
+    for (const [el, zh] of texts) el.textContent = english ? el.dataset.en : zh;
+    for (const [el, zh] of labels) {
+      const label = english ? el.dataset.labelEn : zh;
+      el.setAttribute('aria-label', label);
+      if (el.hasAttribute('title')) el.title = label;
+    }
+    button.lang = english ? 'zh-CN' : 'en';
+    document.dispatchEvent(new Event('site-language-change'));
+  }
+
+  button.addEventListener('click', () => {
+    const lang = root.lang === 'en' ? 'zh-CN' : 'en';
+    applyLanguage(lang);
+    try { localStorage.setItem('language', lang); } catch {}
+  });
+  if (root.lang === 'en') applyLanguage('en');
+  button.hidden = false;
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { applyLanguage(localStorage.getItem('language') === 'en' ? 'en' : 'zh-CN'); } catch {}
+  });
+})();
+</script>
 <script>
 const theme=document.querySelector('#theme')!;
 theme.addEventListener('click',()=>{

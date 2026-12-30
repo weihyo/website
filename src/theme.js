@@ -33,7 +33,12 @@ function sync() {
     paint(frame);
   }
   phase.textContent = choices[current + 1].textContent;
-  scene.title = (selected === -1 ? '跟随本地时间 · ' : '') + phase.textContent + '，切换湖景';
+  scene.title = [
+    menu.getAttribute('aria-label'),
+    selected < 0 && choices[0].textContent,
+    phase.textContent,
+  ].filter(Boolean).join(' · ');
+  scene.setAttribute('aria-label', scene.title);
   document.querySelector('#sky').setAttribute('d', icons[current]);
   choices.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.scene === selected)));
 }
@@ -68,10 +73,19 @@ control.addEventListener('keydown', (e) => {
     scene.focus({ preventScroll: true });
   }
 });
+function updatePauseLabel() {
+  const { play, playEn, pause: stop, pauseEn } = pause.dataset;
+  const english = document.documentElement.lang === 'en';
+  pause.title = stopped ? (english ? playEn : play) : (english ? pauseEn : stop);
+  pause.setAttribute('aria-label', pause.title);
+}
+document.addEventListener('site-language-change', () => {
+  sync();
+  updatePauseLabel();
+});
 function play() {
   clearInterval(timer);
-  pause.title = stopped ? '播放动画' : '暂停动画';
-  pause.setAttribute('aria-label', pause.title);
+  updatePauseLabel();
   pause.querySelector('path').setAttribute('d', stopped ? 'M2 1l9 5-9 5z' : 'M2 1h3v10H2zm5 0h3v10H7z');
   if (!stopped && !document.hidden)
     timer = setInterval(() => {

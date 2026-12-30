@@ -106,6 +106,7 @@ button,
 a:hover,
 nav a[aria-current],
 nav a:hover,
+#language:hover,
 footer a:hover,
 section a:hover,
 .row:hover i {
@@ -132,6 +133,18 @@ nav {
 }
 nav a {
   padding-block: 10px;
+  white-space: nowrap;
+}
+#language:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 28px;
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 550;
 }
 .logo img {
   width: 1.65em;
@@ -310,13 +323,13 @@ section a {
   color: var(--mut);
   padding: 6px 0;
 }
-section a span {
+section a .arrow {
   margin-left: 4px;
   font: 17px/1 DM;
   display: inline-block;
   transition: transform 0.18s;
 }
-section a:hover span {
+section a:hover .arrow {
   transform: translateX(3px);
 }
 .entry,
@@ -368,10 +381,12 @@ time {
   font-weight: 650;
   letter-spacing: -0.02em;
   width: 111px;
+  flex-shrink: 0;
 }
 .row span {
   color: var(--body);
   font-size: 15px;
+  text-wrap: pretty;
 }
 .row i {
   color: var(--mut);
@@ -388,13 +403,14 @@ time {
 }
 .row small {
   margin-left: auto;
+  white-space: nowrap;
 }
 footer {
   margin: 58px 0 10px;
   height: 80px;
   border-top: 1px solid var(--line);
 }
-footer span {
+footer > span {
   margin-right: auto;
 }
 .pageTitle {
@@ -558,6 +574,9 @@ pre {
   }
 }
 @media (max-width: 390px) {
+  #language svg {
+    display: none;
+  }
   body {
     padding: 0 18px;
   }
