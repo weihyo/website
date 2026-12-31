@@ -38,7 +38,12 @@ async function github(suffix, signal) {
     redirect: 'manual',
     signal,
   });
-  if (!response.ok) throw Error('GitHub Releases returned ' + response.status);
+  if (!response.ok) {
+    const limited = response.status === 429 || response.headers.get('X-RateLimit-Remaining') === '0';
+    throw Error('GitHub Releases returned ' + response.status, {
+      cause: limited ? 'rate-limited' : 'github-' + response.status,
+    });
+  }
   return response.json();
 }
 

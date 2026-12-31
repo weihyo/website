@@ -71,11 +71,14 @@ test('caches each feed for 600 seconds at the edge, scoped to the host', async (
 });
 
 test('never caches errors, empty feeds, incomplete pagination or invalid stable releases', async (t) => {
-  const { request, entries, fetch } = setup(t, () => new Response(null, { status: 403 }));
+  const { request, entries, fetch } = setup(t, () =>
+    new Response(null, { status: 403, headers: { 'X-RateLimit-Remaining': '0' } }),
+  );
   for (const path of ['/api/releases', '/api/releases/latest']) {
     const error = await request(path);
     assert.equal(error.status, 502);
     assert.equal(error.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await error.json(), { error: 'rate-limited' });
   }
   for (const bad of [
     { prerelease: true },

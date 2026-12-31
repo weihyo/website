@@ -41,7 +41,8 @@ export default {
     } catch (error) {
       // Never cache an upstream failure. Both pages already have a bundled snapshot.
       console.warn('Release refresh failed', url.pathname, error.message);
-      return reply(Response.json({ error: 'Releases unavailable' }, { status: 502 }), 'BYPASS');
+      const reason = /^(rate-limited|github-\d{3})$/.test(error.cause) ? error.cause : 'unavailable';
+      return reply(Response.json({ error: reason }, { status: 502 }), 'BYPASS');
     }
     ctx.waitUntil(cache.put(key, fresh.clone()).catch(() => console.warn('Release cache write failed')));
     return reply(fresh, 'MISS');
