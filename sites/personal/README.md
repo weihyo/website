@@ -22,9 +22,7 @@ The language button swaps text and accessible labels in place and stores the
 preference in `localStorage` under `language`.
 
 The home, projects and about pages share [project URLs](src/projectUrls.ts).
-Ropy uses its stable workers.dev address so the link survives branch deletion.
-Once `https://ropy.weihyo.dev/` serves the Ropy site over HTTPS, update
-`projectUrls.ropy` there to switch all four links together.
+All four Ropy links use `projectUrls.ropy` and point to [ropy.weihyo.dev](https://ropy.weihyo.dev/).
 
 The blog, notes and feed templates live in `src/drafts/`, outside the published
 routes. Sample Markdown in `src/content/blog/` stays unpublished. Before

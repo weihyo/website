@@ -7,7 +7,7 @@ workflow live in [weihyo/ropy](https://github.com/weihyo/ropy).
 | Site | Source | Cloudflare Worker | Build directory | Build watch paths |
 | --- | --- | --- | --- | --- |
 | [Personal site](https://weihyo.dev/) | [sites/personal](sites/personal/) | `weihyo-astro` | `/` | Include `*`, exclude `sites/ropy/*` |
-| [Ropy demo](https://ropy-website.studentweis.workers.dev/) | [sites/ropy](sites/ropy/) | `ropy-website` | `/sites/ropy` | Include only `sites/ropy/*` |
+| [Ropy](https://ropy.weihyo.dev/) | [sites/ropy](sites/ropy/) | `ropy-website` | `/sites/ropy` | Include only `sites/ropy/*` |
 
 ## Local development
 
@@ -42,4 +42,4 @@ The root package and Wrangler config keep the existing personal deployment
 working across the directory move. Root-level changes can trigger the personal
 build. Its assets are restricted to `sites/personal/dist` and its route stays
 `weihyo.dev/*`. Ropy builds directly inside `sites/ropy` with its own Wrangler
-config and stays on workers.dev without any custom routes or domains.
+config and serves the custom domain `ropy.weihyo.dev`.

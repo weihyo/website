@@ -1,6 +1,8 @@
 # Ropy website
 
-Bilingual Astro demo for [Ropy](https://github.com/weihyo/ropy). The static site runs on a dedicated workers.dev preview. It has no custom domains or routes. Both the HTML robots tag and the response header request no indexing.
+Bilingual Astro site for [Ropy](https://github.com/weihyo/ropy). Canonical links point to
+[ropy.weihyo.dev](https://ropy.weihyo.dev/). The stable and branch workers.dev
+URLs send `X-Robots-Tag: noindex, nofollow` through `public/_headers`.
 
 ## Development
 
@@ -25,10 +27,9 @@ Run `node scripts/sync-releases.mjs` to refresh `src/data/releases.json`. It exc
 The [repository build settings](../../README.md#cloudflare-workers-builds) use
 `sites/ropy` as the working directory. Only changes under this directory
 trigger `ropy-website`. Non-production branches get isolated previews. On
-`main`, the Worker serves [the demo](https://ropy-website.studentweis.workers.dev/)
-and [its changelog](https://ropy-website.studentweis.workers.dev/changelog).
-Keep the Worker on workers.dev with no custom domain or routes. Enable the
-Preview URL switch for branch and pull request links.
+`main`, the Worker serves [the homepage](https://ropy.weihyo.dev/)
+and [the changelog](https://ropy.weihyo.dev/changelog) on the custom domain
+declared in `wrangler.jsonc`. Keep Preview URL enabled for branch and pull request links.
 
 Wrangler serves the generated `dist/` tree directly. The old
 `scripts/flat-preview.mjs` helper is only for staging a manual upload and
