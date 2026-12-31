@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Text from '../components/Text.astro';
 import { copy as t } from '../i18n';
+import { projectUrls } from '../projectUrls';
 ---
 <Base page="about">
   <article>
     <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
     <p><strong><Text value={t.motto} /></strong></p>
-    <p><Text value={t.bio} /></p>
+    <p><Text value={t.bioBeforeRopy} /><a href={projectUrls.ropy}>Ropy</a><Text value={t.bioAfterRopy} /></p>
     <a href="https://github.com/weihyo"><i>GitHub ↗</i></a>
   </article>
 </Base>

@@ -39,9 +39,13 @@ export const copy = {
   mdref: ['在命令行里查找 Markdown 链接和引用。', 'Find Markdown links and references in the terminal.'],
   mdlive: ['在 Neovim 里边写边预览 Markdown。', 'Preview Markdown as you type in Neovim.'],
   motto: ['永远保持好奇。', 'Stay curious.'],
-  bio: [
-    '我喜欢做自己每天都会用的小工具，从管理剪贴板的 Ropy，到检查 Markdown 引用的 mdref。',
-    'I like building tools I reach for every day. Ropy keeps track of my clipboard history, and mdref helps me check references in Markdown.',
+  bioBeforeRopy: [
+    '我喜欢做自己每天都会用的小工具，从管理剪贴板的 ',
+    'I like building tools I reach for every day. ',
+  ],
+  bioAfterRopy: [
+    '，到检查 Markdown 引用的 mdref。',
+    ' keeps track of my clipboard history, and mdref helps me check references in Markdown.',
   ],
 } as const;
 

@@ -1,17 +1,18 @@
 ---
 import Text from './Text.astro';
 import { copy as t } from '../i18n';
+import { projectUrls } from '../projectUrls';
 
 interface Props { detail?: boolean }
 const { detail = false } = Astro.props;
 const projects = [
-  ['Ropy', t.ropy, 'Rust · GPUI'],
-  ['mdref', t.mdref, 'Rust · CLI'],
-  ['mdlive.nvim', t.mdlive, 'Lua · Neovim'],
+  ['Ropy', t.ropy, 'Rust · GPUI', projectUrls.ropy],
+  ['mdref', t.mdref, 'Rust · CLI', projectUrls.mdref],
+  ['mdlive.nvim', t.mdlive, 'Lua · Neovim', projectUrls.mdlive],
 ] as const;
 ---
 <div class="projects">
-{projects.map(([name,description,stack],idx)=><a class="row" href={'https://github.com/weihyo/'+name.toLowerCase()}>
+{projects.map(([name, description, stack, href], idx) => <a class="row" href={href}>
   <svg width="36" height="36" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
     {idx===0 && <g>
       <path fill="#773d27" d="M3 4h6V2h6v2h6v18H3z"/>

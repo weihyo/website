@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Projects from '../components/Projects.astro';
 import Text from '../components/Text.astro';
 import { copy as t, label } from '../i18n';
+import { projectUrls } from '../projectUrls';
 ---
 <Base page="home">
   <figure>
@@ -25,7 +26,7 @@ import { copy as t, label } from '../i18n';
   <div class="intro">
     <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
     <p><Text value={t.intro} /></p>
-    <p><Text value={t.beforeRopy} /><a href="https://github.com/weihyo/ropy">Ropy</a><Text value={t.afterRopy} /></p>
+    <p><Text value={t.beforeRopy} /><a href={projectUrls.ropy}>Ropy</a><Text value={t.afterRopy} /></p>
   </div>
   <section><h2><Text value={t.openSource} /></h2><a href="/projects/"><Text value={t.seeProjects} /> <span class="arrow">→</span></a></section>
   <Projects/>
