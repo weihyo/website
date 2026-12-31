@@ -1,21 +1,13 @@
 {
-  "name": "astro-demo",
-  "version": "1.0.0",
+  "name": "weihyo-sites",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@astrojs/mdx": "8.2.1",
-    "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.8",
-    "@fontsource-variable/dm-sans": "6.0.1",
-    "@fontsource-variable/newsreader": "6.0.2",
-    "astro": "7.5.4",
-    "pagefind": "1.6.0"
+    "dev": "npm --prefix sites/personal run dev",
+    "build": "npm --prefix sites/personal ci && npm --prefix sites/personal run build",
+    "preview": "npm --prefix sites/personal run preview",
+    "dev:ropy": "npm --prefix sites/ropy run dev",
+    "build:ropy": "npm --prefix sites/ropy ci && npm --prefix sites/ropy run build",
+    "preview:ropy": "npm --prefix sites/ropy run preview"
   },
   "devDependencies": {
     "wrangler": "4.177.0"

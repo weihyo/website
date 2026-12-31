@@ -1,0 +1,95 @@
+---
+import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from '@lucide/astro';
+import Text from './Text.astro';
+import Github from './Github.astro';
+import { repository as repo, fallback } from '../release';
+import '../style.css';
+const { journal = false } = Astro.props;
+const ver = fallback.tag_name;
+const title = journal ? 'Changelog — Ropy' : 'Ropy — Copy anything. Find it again.';
+const description = journal
+  ? 'Browse Ropy releases, improvements and fixes for macOS, Windows and Linux.'
+  : 'Search, preview and reuse clipboard history with Ropy, an open-source clipboard manager for macOS, Windows and Linux.';
+const links = [
+  [journal ? '/#install' : '#install', 'Download', '下载'],
+  ['/changelog', 'Changelog', '更新日志'],
+  [repo + '/tree/main/docs', 'Docs', '文档'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fcfcf7" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/ropy.svg" />
+    {!journal && <link rel="preload" as="image" href="/hero.png" />}
+    <script is:inline>
+      try {
+        const root = document.documentElement;
+        root.lang = (localStorage.getItem('lang') || navigator.language).startsWith('zh')
+          ? 'zh-CN'
+          : 'en';
+        if ((localStorage.getItem('theme') || 'light') === 'dark') root.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body id="top" data-page={journal ? 'changelog' : 'home'}>
+    <div class="mast">
+      <header class="shell">
+        <div class="brand">
+          <a class="logo" href={journal ? '/' : '#top'}>
+            <img src="/ropy.svg" alt="" width="42" height="42" />
+            Ropy
+          </a>
+          <a class="version release" href={'/changelog#' + ver}>
+            {ver}
+          </a>
+        </div>
+        <nav id="nav">
+          {links.map(([href, en, zh]) => (
+            <a href={href} aria-current={journal && href === '/changelog' ? 'page' : undefined}>
+              <Text en={en} zh={zh} />
+              {href.startsWith('http') && <ArrowUpRight />}
+            </a>
+          ))}
+        </nav>
+        <div class="options">
+          <button id="language" lang="zh-CN" aria-label="切换到中文">
+            <Languages /> <Text en="中文" zh="EN" />
+          </button>
+          <span></span>
+          <button id="theme" aria-label="Toggle color scheme">
+            <Moon class="night-icon" />
+            <Sun class="day-icon" />
+          </button>
+          <button aria-label="Menu" aria-controls="nav" id="menu" aria-expanded="false">
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </header>
+      <slot />
+      <footer class="shell">
+        <a class="logo" href={journal ? '/' : '#top'}>
+          <img src="/ropy.svg" alt="" width="30" height="30" />
+          Ropy
+        </a>
+        <span>
+          by <a href="https://weihyo.dev/">weihyo</a>
+        </span>
+        <a href={repo + '/blob/main/LICENSE'}>MIT</a>
+        <a href={repo + '/issues'}>
+          <Text en="Feedback" zh="反馈" />
+        </a>
+        <a href={repo} aria-label="GitHub">
+          <Github size={19} />
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+---
+import { ArrowUpRight, ArrowDown, ChevronDown, Search } from '@lucide/astro';
+import Layout from '../components/Layout.astro';
+import Github from '../components/Github.astro';
+import Text from '../components/Text.astro';
+import history from '../data/releases.json';
+import { repository } from '../release';
+import '../journal.css';
+const filters = [
+  ['all', 'All', '全部'],
+  ['stable', 'Stable', '稳定版'],
+  ['preview', 'Prerelease', '预发布版'],
+];
+---
+
+<Layout journal>
+  <main class="journal shell">
+    <div class="journal-title">
+      <h1>
+        <Text en="Changelog" zh="更新日志" />
+      </h1>
+      <a class="source" href={repository + '/releases'}>
+        <Github size={17} />
+        GitHub Releases
+        <ArrowUpRight />
+      </a>
+    </div>
+    <div id="filters" hidden>
+      <div class="channels">
+        {filters.map(([id, en, zh]) => (
+          <button data-channel={id} aria-pressed={id === 'all' ? 'true' : 'false'}>
+            <Text en={en} zh={zh} />
+            <span class="total"></span>
+          </button>
+        ))}
+      </div>
+      <label class="find">
+        <Search />
+        <input
+          type="search"
+          id="find"
+          maxlength="120"
+          autocomplete="off"
+          placeholder="Version or keyword"
+          aria-label="Version or keyword"
+        />
+      </label>
+    </div>
+    <div id="entries"></div>
+    <p class="nothing" role="status" hidden>
+      <Text en="No matching releases." zh="没有匹配的版本。" />{' '}
+      <button id="reset">
+        <Text en="Clear filters" zh="清除筛选" />
+      </button>
+    </p>
+    <button class="secondary" id="more" hidden>
+      <Text en="Show older releases" zh="查看更多历史版本" />
+      <ArrowDown />
+    </button>
+    <p class="sync" role="status"></p>
+    <template id="entry">
+      <article>
+        <time></time>
+        <div class="entry-content">
+          <div class="entry-head">
+            <h2>
+              <a class="tag"></a>
+            </h2>
+            <span class="channel"></span>
+            <a class="source external">
+              <Github size={16} />
+              <ArrowUpRight />
+            </a>
+          </div>
+          <p class="highlight"></p>
+          <details>
+            <summary>
+              <ChevronDown />
+              <span></span>
+            </summary>
+            <div class="notes"></div>
+          </details>
+        </div>
+      </article>
+    </template>
+    <noscript>
+      {history.map((entry) => (
+        <p>
+          <a href={repository + '/releases/tag/' + entry.tag}>{entry.tag}</a> ·{' '}
+          {entry.published.slice(0, 10)}
+        </p>
+      ))}
+    </noscript>
+  </main>
+  <script>
+    import '../changelog';
+  </script>
+</Layout>
