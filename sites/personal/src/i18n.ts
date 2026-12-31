@@ -38,6 +38,8 @@ export const copy = {
   ropy: ['让复制过的文字和图片随时找得到。', 'Find text and images you copied earlier.'],
   mdref: ['在命令行里查找 Markdown 链接和引用。', 'Find Markdown links and references in the terminal.'],
   mdlive: ['在 Neovim 里边写边预览 Markdown。', 'Preview Markdown as you type in Neovim.'],
+  meruni: ['在终端里用字符绘制 Mermaid 图表。', 'Render Mermaid diagrams as text in the terminal.'],
+  clipkit: ['读写系统剪贴板，监听内容变化。', 'Read, write, and watch the system clipboard.'],
   motto: ['永远保持好奇。', 'Stay curious.'],
   bioBeforeRopy: [
     '我喜欢做自己每天都会用的小工具，从管理剪贴板的 ',
