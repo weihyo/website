@@ -78,7 +78,7 @@ test('never caches errors, empty feeds, incomplete pagination or invalid stable 
     const error = await request(path);
     assert.equal(error.status, 502);
     assert.equal(error.headers.get('Cache-Control'), 'no-store');
-    assert.deepEqual(await error.json(), { error: 'rate-limited' });
+    assert.equal(error.headers.get('X-Release-Cache'), 'BYPASS');
   }
   for (const bad of [
     { prerelease: true },
@@ -95,6 +95,43 @@ test('never caches errors, empty feeds, incomplete pagination or invalid stable 
     url.endsWith('page=1') ? Response.json(Array(100).fill(stable)) : new Response(null, { status: 503 }),
   );
   assert.equal((await request('/api/releases')).status, 502);
+  assert.equal(entries.size, 0);
+});
+
+test('on REST rate limits, caches only verified release artifacts and keeps older notes', async (t) => {
+  const { request, entries, fetch } = setup(t, (url) => {
+    if (url.startsWith('https://api.github.com/'))
+      return new Response(null, { status: 403, headers: { 'X-RateLimit-Remaining': '0' } });
+    if (url.endsWith('/updates/latest.json')) return Response.json(stable);
+    if (url.endsWith('/download/v1.2.3/bench-sizes.json'))
+      return Response.json({
+        version: '1.2.3',
+        artifacts: [{ name: 'ropy.dmg', package_bytes: 987 }],
+      });
+    if (url.endsWith('/releases.atom'))
+      return new Response(`<feed><entry><updated>2027-01-01T00:00:00Z</updated>
+        <link href="https://github.com/weihyo/ropy/releases/tag/v1.4.0-beta"/>
+        <content>untrusted markup</content></entry></feed>`);
+    if (url.endsWith('/v1.4.0-beta/CHANGELOG.md'))
+      return new Response('## Unreleased\nFuture\n## [1.4.0-beta] - 2026-12-31\n### Fixes\n- Test');
+    throw Error('Unexpected URL');
+  });
+  const downloads = await request('/api/releases/latest');
+  assert.equal(downloads.headers.get('X-Release-Source'), 'artifacts');
+  assert.deepEqual((await downloads.json()).assets, [{ name: 'ropy.dmg', size: 987 }]);
+  const history = await (await request('/api/releases')).json();
+  assert.equal(history[0].tag, 'v1.4.0-beta');
+  assert.equal(history[0].preview, true);
+  assert.equal(history[0].body, '### Fixes\n- Test');
+  assert.ok(history.some((item) => item.tag === 'v0.8.1'));
+  assert.equal(entries.size, 2);
+
+  entries.clear();
+  fetch.mock.mockImplementation((url) => {
+    if (url.startsWith('https://api.github.com/')) return new Response(null, { status: 429 });
+    return Response.json(url.endsWith('latest.json') ? stable : { version: '0.8.1' });
+  });
+  assert.equal((await request('/api/releases/latest')).status, 502);
   assert.equal(entries.size, 0);
 });
 

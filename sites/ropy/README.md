@@ -19,6 +19,8 @@ The site renders bundled data first, then requests one same-origin feed per page
 
 The Worker uses the Cloudflare Cache API to store each successful feed for 600 seconds per host and data center. The first request after expiry or eviction fetches fresh data. Browsers receive `Cache-Control: no-store` so they cannot extend this window. Inspect `X-Release-Cache` on a GET request for `MISS`, `HIT` or `BYPASS` (upstream failure). If a feed fails, the page keeps the stable downloads in `src/release.ts` or the history in `src/data/releases.json`. No KV, schedule or GitHub token is required.
 
+`X-Release-Source` identifies the GitHub REST API (`api`) or the public releases used when GitHub rate-limits it (`artifacts`). In that case the Worker checks the stable updater manifest against the same tag's `bench-sizes.json`, including DMGs. For the changelog it combines recent tags and dates from the release Atom feed with the matching sections of the newest tag's `CHANGELOG.md`. Older entries come from the bundled snapshot until the full API is available again.
+
 Run `node scripts/sync-releases.mjs` to refresh `src/data/releases.json`. It excludes drafts and the repeated legacy download matrices. Add bilingual highlights in `src/data/highlights.ts` by exact tag. Each build runs `npm test` to check the release snapshot and API fallback before generating the site. Releases without a summary open the original notes automatically. Version-specific GitHub links retain the full release, downloads and checksums.
 
 ## Content and hosting
