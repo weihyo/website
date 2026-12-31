@@ -1,6 +1,6 @@
 import snapshot from './data/releases.json';
 import { highlights } from './data/highlights';
-import { publicReleases } from './notes.mjs';
+import { isEntry } from './notes.mjs';
 import { repository } from './release';
 import { $, all, tr, localized, setVersion } from './site';
 
@@ -132,8 +132,8 @@ function render() {
   const date = entries[0].published.slice(0, 10);
   $('.sync').textContent = offline
     ? tr(
-        'GitHub is unavailable. Showing saved releases through ' + date + '.',
-        'GitHub 暂时无法连接，当前显示截至 ' + date + ' 的发布记录。',
+        'Showing saved releases through ' + date + '. Live updates are unavailable.',
+        '暂时无法获取最新版本，当前显示截至 ' + date + ' 的发布记录。',
       )
     : '';
 }
@@ -183,16 +183,20 @@ document.addEventListener('click', (e) => {
 $('#filters').hidden = false;
 localized(render);
 reveal();
-// Never clear a working list while waiting for GitHub or if a request fails.
-publicReleases()
-  .then((live: Entry[]) => {
-    if (JSON.stringify(live) === JSON.stringify(entries)) return;
-    const oldTarget = entries.some((e) => e.tag === location.hash.slice(1));
-    entries = live;
-    render();
-    if (!oldTarget) reveal();
-  })
-  .catch(() => {
-    offline = true;
-    render();
-  });
+// Keep the bundled list visible until a complete feed is available.
+async function refreshReleases() {
+  const response = await fetch('/api/releases', { signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw Error('Release feed unavailable');
+  const live: Entry[] = await response.json();
+  if (!Array.isArray(live) || !live.length || !live.every(isEntry))
+    throw Error('Invalid release feed');
+  if (JSON.stringify(live) === JSON.stringify(entries)) return;
+  const oldTarget = entries.some((e) => e.tag === location.hash.slice(1));
+  entries = live;
+  render();
+  if (!oldTarget) reveal();
+}
+refreshReleases().catch(() => {
+  offline = true;
+  render();
+});
