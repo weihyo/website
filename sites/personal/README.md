@@ -31,7 +31,7 @@ enabling writing, review those examples, restore the relevant templates to
 The [repository build settings](../../README.md#cloudflare-workers-builds)
 keep the Cloudflare working directory at the repository root. The root build
 installs this site's locked dependencies and produces `sites/personal/dist`.
-Keep the Worker preview URL and branch previews enabled. Anyone with a preview
+Enable Preview URL under Domains and branch builds in Settings. Anyone with a preview
 URL can view the generated pages, so keep private drafts out of the build.
 
 A personal site change on `main` updates [the live site](https://weihyo.dev/)

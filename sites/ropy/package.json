@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "test": "node --test test/releases.test.mjs",
+    "prebuild": "npm test",
     "build": "astro build",
     "preview": "astro preview"
   },

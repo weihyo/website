@@ -12,7 +12,7 @@ The site never reads the visitor's clipboard. Copy buttons write the selected in
 
 The changelog shows public [GitHub releases](https://github.com/weihyo/ropy/releases), ordered by publication time (UTC). It renders the bundled list immediately and requests the current list directly from GitHub in the browser. If the API fails the saved list remains available. Local search includes release notes, tags and both languages of the editorial summaries. A link like `/changelog#v0.8.1` opens a specific release.
 
-Run `node scripts/sync-releases.mjs` to refresh `src/data/releases.json`. It excludes drafts and the repeated legacy download matrices. Add bilingual highlights in `src/data/highlights.ts` by exact tag. Run `npm test` to check the release snapshot and API fallback. Releases without a summary open the original notes automatically. Version-specific GitHub links retain the full release, downloads and checksums.
+Run `node scripts/sync-releases.mjs` to refresh `src/data/releases.json`. It excludes drafts and the repeated legacy download matrices. Add bilingual highlights in `src/data/highlights.ts` by exact tag. Each build runs `npm test` to check the release snapshot and API fallback before generating the site. Releases without a summary open the original notes automatically. Version-specific GitHub links retain the full release, downloads and checksums.
 
 ## Content and hosting
 
@@ -27,7 +27,8 @@ The [repository build settings](../../README.md#cloudflare-workers-builds) use
 trigger `ropy-website`. Non-production branches get isolated previews. On
 `main`, the Worker serves [the demo](https://ropy-website.studentweis.workers.dev/)
 and [its changelog](https://ropy-website.studentweis.workers.dev/changelog).
-Keep the Worker on workers.dev with no custom domain or routes.
+Keep the Worker on workers.dev with no custom domain or routes. Enable the
+Preview URL switch for branch and pull request links.
 
 Wrangler serves the generated `dist/` tree directly. The old
 `scripts/flat-preview.mjs` helper is only for staging a manual upload and
