@@ -1,4 +1,5 @@
 import { platforms, packageURL, type Platform, type Release } from './release';
+import { isDownloadList } from './notes.mjs';
 import { $, all, tr, pressed, localized, setVersion } from './site';
 const ua = navigator.userAgent;
 const mobile =
@@ -23,15 +24,13 @@ selectPlatform(platform || 'mac');
 
 // Restrict download links to known binary names on the official release page.
 async function updateRelease() {
-  const response = await fetch('https://api.github.com/repos/weihyo/ropy/releases/latest', {
-    signal: AbortSignal.timeout(5500),
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
+  const response = await fetch('/api/releases/latest', {
+    signal: AbortSignal.timeout(7000),
   });
   if (!response.ok) return;
   const release: Release = await response.json();
+  if (!isDownloadList(release)) return;
   const { tag_name, assets } = release;
-  if (!/^v?\d+\.\d+\.\d+$/.test(tag_name) || !Array.isArray(assets)) return;
   setVersion(tag_name);
   for (const panel of all('.panel')) {
     let available = 0;

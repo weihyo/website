@@ -1,7 +1,8 @@
 {
   "name": "ropy-website",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  "main": "./worker.mjs",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
   "routes": [
     { "pattern": "ropy.weihyo.dev", "custom_domain": true }
   ],
