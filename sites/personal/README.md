@@ -1,7 +1,7 @@
 # weihyo
 
 Astro personal site at [weihyo.dev](https://weihyo.dev/) on the `weihyo-astro`
-Worker. The `weihyo.dev/*` route in `wrangler.jsonc` uses the existing proxied
+Worker. The `weihyo.dev/*` route in [the root Wrangler config](../../wrangler.jsonc) uses the existing proxied
 apex DNS records. Keep the Cloudflare proxy enabled for the route to work.
 The stable and per-commit workers.dev previews use an `X-Robots-Tag: noindex` header from
 `public/_headers`. Canonical links, robots.txt and the sitemap point to the
@@ -9,7 +9,7 @@ production domain.
 
 ## Development
 
-Use Node.js 24. Run `npm ci` and then `npm run dev`.
+From `sites/personal` with Node.js 24, run `npm ci` and then `npm run dev`.
 The navigation avatar is served from [weihyo/images](https://github.com/weihyo/images/tree/main/website).
 Replace `website/avatar.jpg` there to update it.
 
@@ -28,20 +28,13 @@ enabling writing, review those examples, restore the relevant templates to
 
 ## Cloudflare Workers Builds
 
-Connect `weihyo/website` to `weihyo-astro` with the repository root as the
-build directory. Use these dashboard settings with branch previews enabled.
+The [repository build settings](../../README.md#cloudflare-workers-builds)
+keep the Cloudflare working directory at the repository root. The root build
+installs this site's locked dependencies and produces `sites/personal/dist`.
+Keep the Worker preview URL and branch previews enabled. Anyone with a preview
+URL can view the generated pages, so keep private drafts out of the build.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Preview command | `npx wrangler preview` |
-
-Enable the worker's **Preview URL** under Domains as well as preview builds.
-If a build succeeds but the PR has no link, check both switches.
-Anyone with a preview URL can view the generated pages, so keep private
-drafts out of the build. Check the preview on each pull request before merging.
-
-A push to `main` deploys [the live site](https://weihyo.dev/) and
-[the stable preview](https://weihyo-astro.studentweis.workers.dev/).
+A personal site change on `main` updates [the live site](https://weihyo.dev/)
+and [the stable workers.dev URL](https://weihyo-astro.studentweis.workers.dev/).
+Before merging, check the three pages, the language toggle, canonical URLs,
+robots.txt and the sitemap on the branch preview.
