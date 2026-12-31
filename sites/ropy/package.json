@@ -1,0 +1,21 @@
+{
+  "name": "ropy-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "test": "node --test test/releases.test.mjs",
+    "prebuild": "npm test",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@lucide/astro": "1.97.0",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

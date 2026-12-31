@@ -1,7 +1,7 @@
 {
   "name": "weihyo-astro",
   "compatibility_date": "2025-06-01",
-  "assets": {"directory": "./dist"},
+  "assets": {"directory": "./sites/personal/dist"},
   "routes": [
     {"pattern": "weihyo.dev/*", "zone_name": "weihyo.dev"}
   ],

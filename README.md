@@ -1,47 +1,45 @@
-# weihyo
+# weihyo websites
 
-Astro personal site at [weihyo.dev](https://weihyo.dev/) on the `weihyo-astro`
-Worker. The `weihyo.dev/*` route in `wrangler.jsonc` uses the existing proxied
-apex DNS records. Keep the Cloudflare proxy enabled for the route to work.
-The stable and per-commit workers.dev previews use an `X-Robots-Tag: noindex` header from
-`public/_headers`. Canonical links, robots.txt and the sitemap point to the
-production domain.
+Two independent Astro sites live in this repository. Each has its own dependency
+lock, public assets and output directory. The Ropy desktop app and its release
+workflow live in [weihyo/ropy](https://github.com/weihyo/ropy).
 
-## Development
+| Site | Source | Cloudflare Worker | Build directory | Build watch paths |
+| --- | --- | --- | --- | --- |
+| [Personal site](https://weihyo.dev/) | [sites/personal](sites/personal/) | `weihyo-astro` | `/` | Include `*`, exclude `sites/ropy/*` |
+| [Ropy](https://ropy.weihyo.dev/) | [sites/ropy](sites/ropy/) | `ropy-website` | `/sites/ropy` | Include only `sites/ropy/*` |
 
-Use Node.js 24. Run `npm ci` and then `npm run dev`.
-The navigation avatar is served from [weihyo/images](https://github.com/weihyo/images/tree/main/website).
-Replace `website/avatar.jpg` there to update it.
+## Local development
 
-Run `npm run build` followed by `npm run preview` to check the site and sitemap. `SITE_URL` overrides the site's absolute
-URL at build time.
+Use Node.js 24. From either site directory, run `npm ci`, then `npm run dev`.
+Use `npm run build` and `npm run preview` there to check the generated site.
 
-The site uses the same three URLs for Chinese and English. Edit the translation
-pairs in `src/i18n.ts` (Chinese first). Astro renders Chinese by default.
-The language button swaps text and accessible labels in place and stores the
-preference in `localStorage` under `language`.
+To build from the repository root, use `npm ci` for the deployment tooling and
+run one of the following commands. Each installs the selected site's
+locked dependencies before building it.
 
-The blog, notes and feed templates live in `src/drafts/`, outside the published
-routes. Sample Markdown in `src/content/blog/` stays unpublished. Before
-enabling writing, review those examples, restore the relevant templates to
-`src/pages/` and add Pagefind back to the build after `astro build`.
+| Command | Output |
+| --- | --- |
+| `npm run build` | `sites/personal/dist` |
+| `npm run build:ropy` | `sites/ropy/dist` |
+
+After the first build, the root shortcuts `npm run dev` and `npm run dev:ropy`
+start the personal and Ropy development servers respectively.
 
 ## Cloudflare Workers Builds
 
-Connect `weihyo/website` to `weihyo-astro` with the repository root as the
-build directory. Use these dashboard settings with branch previews enabled.
+Both Workers use `weihyo/website`. Configure the watch paths above separately
+for production and previews, relative to the repository root. Both use
+`npm run build` in their respective build directories. Non-production branches
+run `npx wrangler preview`. Only pushes to `main` use `npx wrangler deploy`.
+Review both preview links for changes that affect both sites. In each
+Worker, enable **Preview branch builds** in Settings and **Preview URL**
+under Domains. A successful build can still return a 404 if the latter is off.
+Preview URLs are publicly accessible. Check for `X-Robots-Tag: noindex` on
+both sites and keep private content out of the build.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Preview command | `npx wrangler preview` |
-
-Enable the worker's **Preview URL** under Domains as well as preview builds.
-If a build succeeds but the PR has no link, check both switches.
-Anyone with a preview URL can view the generated pages, so keep private
-drafts out of the build. Check the preview on each pull request before merging.
-
-A push to `main` deploys [the live site](https://weihyo.dev/) and
-[the stable preview](https://weihyo-astro.studentweis.workers.dev/).
+The root package and Wrangler config keep the existing personal deployment
+working across the directory move. Root-level changes can trigger the personal
+build. Its assets are restricted to `sites/personal/dist` and its route stays
+`weihyo.dev/*`. Ropy builds directly inside `sites/ropy` with its own Wrangler
+config and serves the custom domain `ropy.weihyo.dev`.

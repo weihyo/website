@@ -1,0 +1,247 @@
+---
+import {
+  ArrowUpRight,
+  Download,
+  Copy,
+  X,
+  Search,
+  Maximize2,
+  ZoomIn,
+  ZoomOut,
+  LayoutGrid,
+  ArrowLeft,
+  ArrowRight,
+} from '@lucide/astro';
+import Text from '../components/Text.astro';
+import Github from '../components/Github.astro';
+import Layout from '../components/Layout.astro';
+import { repository as repo, platforms, targets, fallback, packageURL } from '../release';
+
+const ver = fallback.tag_name;
+const guide = repo + '/blob/main/docs';
+const notes = repo + '/releases';
+const osNames = Object.entries(platforms);
+---
+
+<Layout>
+  <main>
+    <section class="showcase shell">
+      <div class="intro">
+        <h1>
+          <Text en="Copy anything." zh="复制过的，" />{' '}
+          <em>
+            <Text en="Find it again." zh="随时找回。" />
+          </em>
+        </h1>
+        <p>
+          <Text en="A lightweight, open-source clipboard manager" zh="轻量、开源的剪贴板管理器" />
+
+          <span class="supported">
+            <Text en="for macOS, Windows, and Linux." zh="支持 macOS、Windows 和 Linux。" />
+          </span>
+        </p>
+        <div class="actions">
+          <a href="#install" class="primary get">
+            <Download />
+            <span id="cta">
+              <Text en="Download Ropy" zh="下载 Ropy" />
+            </span>
+          </a>
+          <a href={repo} class="secondary">
+            <Github />
+            <Text en="GitHub" zh="GitHub" />
+          </a>
+        </div>
+      </div>
+      <div class="gallery">
+        <button
+          class="frame"
+          aria-haspopup="dialog"
+          data-tip="Enlarge screenshot"
+          data-tip-zh="放大截图"
+        >
+          <img
+            src="/hero.png"
+            width="1760"
+            height="1320"
+            fetchpriority="high"
+            alt="Ropy clipboard history in light list view and dark grid view"
+            data-alt="Ropy clipboard history in light list view and dark grid view"
+            data-alt-zh="Ropy 浅色列表和深色网格中的剪贴板历史"
+          />
+          <img
+            src="/search-preview.png"
+            width="1740"
+            height="1240"
+            hidden
+            alt="Ropy search results for review with a full text preview"
+            data-alt="Ropy search results for review with a full text preview"
+            data-alt-zh="Ropy 搜索 review 的结果与右侧完整文本预览"
+          />
+        </button>
+        <div class="gallery-controls">
+          <button data-shot="0" aria-pressed="true">
+            <LayoutGrid />
+            <Text en={'List & grid'} zh="列表与网格" />
+          </button>
+          <button data-shot="1" aria-pressed="false">
+            <Search />
+            <Text en={'Search & preview'} zh="搜索与预览" />
+          </button>
+          <button
+            id="expand"
+            aria-haspopup="dialog"
+            data-tip="Enlarge screenshot"
+            data-tip-zh="放大截图"
+          >
+            <Maximize2 />
+          </button>
+        </div>
+        <dialog id="viewer" aria-labelledby="shot-name">
+          <div class="shot-scroll">
+            <img id="large-shot" alt="" />
+          </div>
+          <div class="viewer-tools">
+            <button id="previous" data-tip="Previous" data-tip-zh="上一张">
+              <ArrowLeft />
+            </button>
+            <button id="next" data-tip="Next" data-tip-zh="下一张">
+              <ArrowRight />
+            </button>
+            <a
+              id="original"
+              href="/hero.png"
+              target="_blank"
+              rel="noopener"
+              data-tip="Open original"
+              data-tip-zh="打开原图"
+            >
+              <span id="shot-name" aria-live="polite"></span>
+              <ArrowUpRight />
+            </a>
+            <button id="zoom" aria-pressed="false" data-tip="Toggle zoom" data-tip-zh="切换缩放">
+              <ZoomIn />
+              <ZoomOut />
+            </button>
+            <button id="dismiss" autofocus data-tip="Close" data-tip-zh="关闭">
+              <X />
+            </button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+    <div class="lower shell">
+      <aside class="performance">
+        <div>
+          <b>
+            1.083 <small>ms</small>
+          </b>
+          <span>
+            <Text en="Median filter time" zh="筛选耗时中位数" />
+          </span>
+        </div>
+        <p>
+          <Text
+            en="A whole-word search over 10,000 in-memory entries on macOS arm64. This October 2026 benchmark excludes disk access and rendering."
+            zh="2026 年 10 月在 macOS arm64 上测试，针对内存中的 10,000 条记录做全词筛选。耗时不含磁盘读取与界面绘制。"
+          />
+        </p>
+        <a href={guide + '/benchmarks/search/2026-10-20-macos-arm64.md'}>
+          <Text en="Benchmark" zh="测试报告" />
+          <ArrowUpRight />
+        </a>
+      </aside>
+      <section id="install">
+        <div class="intro-install">
+          <img src="/ropy.svg" alt="" width="68" height="68" loading="lazy" />
+          <h2>
+            <Text en="Get Ropy" zh="下载 Ropy" />
+          </h2>
+          <p>
+            <Text
+              en="Free and open source. Built with Rust and GPUI."
+              zh="免费开源，使用 Rust 和 GPUI 构建。"
+            />
+          </p>
+          <div>
+            <a class="release" href={'/changelog#' + ver}>
+              {ver}
+            </a>{' '}
+            <Text en="Stable" zh="稳定版" /> ·{' '}
+            <a href="/changelog">
+              <Text en="All releases" zh="全部更新日志" />
+              <ArrowRight />
+            </a>
+          </div>
+        </div>
+        <div class="platforms">
+          <div class="os-select">
+            {osNames.map(([os, config]) => (
+              <button aria-pressed={os === 'mac' ? 'true' : 'false'} data-os={os}>
+                {config.name}
+              </button>
+            ))}
+          </div>
+          {osNames.map(([os, config]) => (
+            <div class="panel" data-panel={os} hidden={os !== 'mac'}>
+              <div class="binaries">
+                {targets.map(
+                  ({ os: system, file, arch }, i) =>
+                    system === os && (
+                      <a href={packageURL(ver, file)} data-file={file}>
+                        <Download /> {arch}{' '}
+                        <span>{(fallback.assets[i].size / 1000000).toFixed(1)} MB</span>
+                      </a>
+                    ),
+                )}
+                <a href={notes + '/latest'} class="release-fallback" hidden>
+                  <Text en="See available packages" zh="查看可用的安装包" />
+                  <ArrowUpRight />
+                </a>
+              </div>
+              <div class="package-label">
+                <Text en={'Install via ' + config.channel} zh={'使用 ' + config.channel + ' 安装'} />
+              </div>
+              <div class="cmd">
+                <code>{config.install}</code>
+                <button data-command={config.install} aria-label="Copy command">
+                  <Copy />
+                </button>
+              </div>
+              <p class="tip">
+                {os === 'mac' && (
+                  <>
+                    <Text en="The macOS build is unsigned. " zh="macOS 安装包暂未签名。" />
+                    <a href={guide + '/macos-installation.md'}>
+                      <Text en="Installation guide" zh="安装说明" />
+                      <ArrowUpRight />
+                    </a>
+                  </>
+                )}
+                {os === 'linux' && (
+                  <>
+                    <Text en="Using a Wayland desktop? " zh="使用 Wayland 桌面？" />
+                    <a href={guide + '/wayland.md'}>
+                      <Text en="Check compatibility" zh="查看兼容性说明" />
+                      <ArrowUpRight />
+                    </a>
+                  </>
+                )}
+                {os === 'win' && (
+                  <Text
+                    en="Unzip the download and run ropy.exe. The command above requires Scoop."
+                    zh="解压下载包，运行 ropy.exe。上方命令需先安装 Scoop。"
+                  />
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" role="status" hidden></div>
+  <script>
+    import '../client';
+  </script>
+</Layout>

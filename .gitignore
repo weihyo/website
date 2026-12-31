@@ -1,5 +1,7 @@
-node_modules/
-dist/
 .astro/
+dist/
+node_modules/
 .wrangler/
 .env*
+.DS_Store
+preview/
