@@ -33,6 +33,6 @@ Enable Preview URL under Domains and branch builds in Settings. Anyone with a pr
 URL can view the generated pages, so keep private drafts out of the build.
 
 A personal site change on `main` updates [the live site](https://weihyo.dev/)
-and [the stable workers.dev URL](https://website-personal.studentweis.workers.dev/).
+and [the stable workers.dev URL](https://website-personal.weihyo.workers.dev/).
 Before merging, check the three pages, the language toggle, canonical URLs,
 robots.txt and the sitemap on the branch preview.
