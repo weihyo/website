@@ -40,6 +40,10 @@ jobs:
       - run: pnpm run build
       - name: Verify Worker bundles without deploying
         run: pnpm run check:workers
+      - name: Test the built sites in Chromium
+        run: |
+          pnpm exec playwright install --only-shell chromium
+          pnpm run check:browser
       - name: Check isolated preview builds
         env:
           CLOUDFLARE_PREVIEW_BUILD: 'true'

@@ -28,13 +28,13 @@ pnpm dev
 | [Personal site](sites/personal/README.md) | `pnpm dev` | `pnpm build:personal` | `pnpm --filter @weihyo/personal preview` |
 | [Ropy website](sites/ropy/README.md) | `pnpm dev:ropy` | `pnpm build:ropy` | `pnpm --filter @weihyo/ropy preview` |
 
-Run `pnpm run check` for Vite+ checks, Astro diagnostics and tests. Run `pnpm build` for all sites, then `pnpm check:workers` to validate the generated Cloudflare bundles without uploading them. See [Contributing](CONTRIBUTING.md) for hooks and verification.
+Run `pnpm run check` for Vite+ checks, Astro diagnostics and tests. Run `pnpm build` for all sites, then `pnpm check:workers` to validate the generated Cloudflare bundles without uploading them. Run `pnpm check:browser` against the builds after [setting up Playwright](CONTRIBUTING.md#checks).
 
 ## Workspace
 
 - Each directory in [sites](sites/) owns its pages, design and product logic. The Ropy Worker also serves release feeds. Use the Ropy preview command above to test the built release endpoints.
-- [@weihyo/site](packages/site/src/) shares the bilingual text component and language and theme controls. Sites set their initial preferences before first paint. Astro consumes shared source directly without a separate package build.
-- Host images in [weihyo/images](https://github.com/weihyo/images). Use direct raw URLs for site icons, logos and screenshots rather than copying files into `public/`.
+- [@weihyo/site](packages/site/src/) shares bilingual text, language and theme controls, search and sharing metadata, and the robots.txt handler. Sites set their initial preferences before first paint. Astro consumes shared source directly without a separate package build.
+- Host images in [weihyo/images](https://github.com/weihyo/images). Use direct raw URLs for site icons, logos, screenshots and 1200 × 630 sharing cards rather than copying files into `public/`.
 - [pnpm-workspace.yaml](pnpm-workspace.yaml) pins shared dependency versions in the catalog. Add internal dependencies with `workspace:*` and update the root lockfile.
 
 ## Cloudflare Workers Builds
