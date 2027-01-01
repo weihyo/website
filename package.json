@@ -8,6 +8,7 @@
     "build": "pnpm -r run build",
     "build:personal": "pnpm --filter @weihyo/personal build",
     "build:ropy": "pnpm --filter @weihyo/ropy build",
+    "check:browser": "playwright test",
     "check:workers": "pnpm --filter './sites/*' exec cf deploy --prebuilt --dry-run --no-provision && node --test scripts/worker-build.test.ts",
     "check": "vp check --deny-warnings && pnpm -r run check && pnpm -r run test",
     "test": "pnpm -r run test",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
     "@types/node": "^24.0.0",
     "typescript": "6.0.3",
     "vite-plus": "1.12.0"
