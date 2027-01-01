@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LinkIcon from '../components/LinkIcon.astro';
 import Projects from '../components/Projects.astro';
 import Text from '../components/Text.astro';
 import { copy as t, label } from '../i18n';
@@ -28,7 +29,10 @@ import { projectUrls } from '../projectUrls';
     <p><Text value={t.intro} /></p>
     <p><Text value={t.beforeRopy} /><a href={projectUrls.ropy}>Ropy</a><Text value={t.afterRopy} /></p>
   </div>
-  <section><h2><Text value={t.openSource} /></h2><a href="/projects/"><Text value={t.seeProjects} /> <span class="arrow">→</span></a></section>
+  <section>
+    <h2><Text value={t.openSource} /></h2>
+    <a class="icon-link" href="/projects/"><Text value={t.seeProjects} /><LinkIcon name="right" /></a>
+  </section>
   <Projects/>
   <script>import '../theme.js';</script>
 </Base>

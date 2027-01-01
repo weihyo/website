@@ -1,0 +1,21 @@
+---
+import { siGithub } from 'simple-icons';
+
+const arrows = {
+  right: 'M4 12h16m-7-7 7 7-7 7',
+  up: 'M12 20V4m-7 7 7-7 7 7',
+  external: 'M5 19 19 5M6 5h13v13',
+};
+interface Props {
+  name: 'github' | keyof typeof arrows;
+  label?: string;
+}
+const { name, label } = Astro.props;
+---
+<svg class={`link-icon icon-${name}`} width="16" height="16" viewBox="0 0 24 24"
+  role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {name === 'github'
+    ? <path fill="currentColor" d={siGithub.path} />
+    : <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" d={arrows[name]} />}
+</svg>

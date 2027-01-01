@@ -90,7 +90,7 @@ button {
 }
 a,
 button,
-.row i {
+.link-icon {
   transition:
     color 0.17s,
     background 0.17s,
@@ -109,7 +109,7 @@ nav a:hover,
 #language:hover,
 footer a:hover,
 section a:hover,
-.row:hover i {
+.row:is(:hover, :focus-visible) .link-icon {
   color: var(--accent);
 }
 nav,
@@ -323,14 +323,20 @@ section a {
   color: var(--mut);
   padding: 6px 0;
 }
-section a .arrow {
-  margin-left: 4px;
-  font: 17px/1 DM;
-  display: inline-block;
-  transition: transform 0.18s;
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
-section a:hover .arrow {
+.link-icon {
+  flex: none;
+}
+.icon-link:hover .icon-right {
   transform: translateX(3px);
+}
+.icon-link:hover .icon-up {
+  transform: translateY(-2px);
 }
 .entry,
 .row {
@@ -388,17 +394,18 @@ time {
   font-size: 15px;
   text-wrap: pretty;
 }
-.row i {
+.row .link-icon {
   color: var(--mut);
-  font-size: 18px;
+  width: 17px;
+  height: 17px;
 }
-.row:hover i {
+.row:hover .icon-external {
   transform: translate(2px, -2px);
 }
-.row:hover svg {
+.row:hover .project-icon {
   transform: translateY(-2px);
 }
-.row svg {
+.project-icon {
   transition: transform 0.18s;
 }
 .row small {
@@ -557,7 +564,7 @@ pre {
   .row {
     gap: 10px;
   }
-  .row svg {
+  .project-icon {
     width: 32px;
   }
   .projects {

@@ -1,5 +1,6 @@
 ---
 import Text from './Text.astro';
+import LinkIcon from './LinkIcon.astro';
 import { copy as t } from '../i18n';
 import { projectUrls } from '../projectUrls';
 
@@ -15,7 +16,7 @@ const projects = [
 ---
 <div class="projects">
 {projects.map(([key, name, stack]) => <a class="row" href={projectUrls[key]}>
-  <svg width="36" height="36" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+  <svg class="project-icon" width="36" height="36" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
     {key === 'ropy' && <g>
       <path fill="#773d27" d="M3 4h6V2h6v2h6v18H3z"/>
       <path fill="#ed8c44" d="M4 5h16v16H4z"/>
@@ -55,6 +56,8 @@ const projects = [
     </g>}
   </svg>
   <div><strong>{name}</strong><Text value={t[key]} />{detail&&<small>{stack}</small>}</div>
-  <i>↗</i>
+  {new URL(projectUrls[key]).hostname === 'github.com'
+    ? <LinkIcon name="github" label="GitHub" />
+    : <LinkIcon name="external" />}
 </a>)}
 </div>

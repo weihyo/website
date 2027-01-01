@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import LinkIcon from '../components/LinkIcon.astro';
 import Text from '../components/Text.astro';
 import { copy as t } from '../i18n';
 import { projectUrls } from '../projectUrls';
@@ -9,6 +10,6 @@ import { projectUrls } from '../projectUrls';
     <h1>Hi, I’m <em>weihyo</em><i>.</i></h1>
     <p><strong><Text value={t.motto} /></strong></p>
     <p><Text value={t.bioBeforeRopy} /><a href={projectUrls.ropy}>Ropy</a><Text value={t.bioAfterRopy} /></p>
-    <a href="https://github.com/weihyo"><i>GitHub ↗</i></a>
+    <a class="icon-link" href="https://github.com/weihyo"><LinkIcon name="github" /> GitHub</a>
   </article>
 </Base>
