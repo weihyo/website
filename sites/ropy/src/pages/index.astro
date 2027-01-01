@@ -14,11 +14,12 @@ import {
   ArrowRight,
 } from '@lucide/astro';
 import Text from '@weihyo/site/Text.astro';
-import { images } from '../images';
+import { images, screenshots } from '../images';
 import Github from '../components/Github.astro';
 import Layout from '../components/Layout.astro';
 import { repository as repo, platforms, targets, fallback, packageURL } from '../release';
 
+const [hero, search] = screenshots;
 const ver = fallback.tag_name;
 const guide = repo + '/blob/main/docs';
 const notes = repo + '/releases';
@@ -56,32 +57,19 @@ const osNames = Object.entries(platforms);
         </div>
       </div>
       <div class="gallery">
-        <button
-          class="frame"
-          aria-haspopup="dialog"
-          data-tip="Enlarge screenshot"
-          data-tip-zh="放大截图"
-        >
+        <a class="frame" href={hero.original} data-tip="Enlarge screenshot" data-tip-zh="放大截图">
           <img
-            src={images.hero}
-            width="1760"
-            height="1320"
+            src={hero.preview}
+            width={hero.width}
+            height={hero.height}
             fetchpriority="high"
-            alt="Ropy clipboard history in light list view and dark grid view"
-            data-alt="Ropy clipboard history in light list view and dark grid view"
-            data-alt-zh="Ropy 浅色列表和深色网格中的剪贴板历史"
+            alt={hero.alt}
           />
-          <img
-            src={images.search}
-            width="1740"
-            height="1240"
-            hidden
-            alt="Ropy search results for review with a full text preview"
-            data-alt="Ropy search results for review with a full text preview"
-            data-alt-zh="Ropy 搜索 review 的结果与右侧完整文本预览"
-          />
-        </button>
-        <div class="gallery-controls">
+        </a>
+        <noscript>
+          <a href={search.original}>Search &amp; preview</a>
+        </noscript>
+        <div class="gallery-controls" hidden>
           <button data-shot="0" aria-pressed="true">
             <LayoutGrid />
             <Text en={'List & grid'} zh="列表与网格" />
@@ -112,7 +100,7 @@ const osNames = Object.entries(platforms);
             </button>
             <a
               id="original"
-              href={images.hero}
+              href={hero.original}
               target="_blank"
               rel="noopener"
               data-tip="Open original"
@@ -177,7 +165,7 @@ const osNames = Object.entries(platforms);
           </div>
         </div>
         <div class="platforms">
-          <div class="os-select">
+          <div class="os-select" hidden>
             {osNames.map(([os, config]) => (
               <button aria-pressed={os === 'mac' ? 'true' : 'false'} data-os={os}>
                 {config.name}
@@ -185,7 +173,8 @@ const osNames = Object.entries(platforms);
             ))}
           </div>
           {osNames.map(([os, config]) => (
-            <div class="panel" data-panel={os} hidden={os !== 'mac'}>
+            <div class="panel" data-panel={os}>
+              <h3>{config.name}</h3>
               <div class="binaries">
                 {targets.map(
                   ({ os: system, file, arch }, i) =>
@@ -209,7 +198,7 @@ const osNames = Object.entries(platforms);
               </div>
               <div class="cmd">
                 <code>{config.install}</code>
-                <button data-command={config.install} aria-label="Copy command">
+                <button hidden data-command={config.install} aria-label="Copy command">
                   <Copy />
                 </button>
               </div>

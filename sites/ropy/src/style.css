@@ -312,6 +312,7 @@ button.primary:hover:not(:disabled) {
 }
 .frame {
   display: flex;
+  align-items: center;
   width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
@@ -536,6 +537,14 @@ h2 {
   padding: 4px;
   display: flex;
 }
+.os-select:not([hidden]) ~ .panel h3 {
+  display: none;
+}
+.os-select[hidden] ~ .panel + .panel {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 24px;
+}
 .os-select button {
   flex: 1;
   color: var(--muted);
@@ -750,6 +759,21 @@ footer > span a {
   }
   nav.open {
     display: block;
+  }
+  header:has(.options[hidden]) {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 15px;
+  }
+  header:has(.options[hidden]) nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
   nav a {
     line-height: 44px;

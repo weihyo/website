@@ -1,3 +1,4 @@
+import { screenshots } from './images';
 import { platforms, packageURL, type Platform, type Release } from './release';
 import { isDownloadList } from './notes.mjs';
 import { $, all, tr, pressed, localized, setVersion } from './site';
@@ -21,6 +22,7 @@ function selectPlatform(os: string) {
 }
 for (const button of all('[data-os]')) button.onclick = () => selectPlatform(button.dataset.os!);
 selectPlatform(platform || 'mac');
+$('.os-select').hidden = false;
 
 // Restrict download links to known binary names on the official release page.
 async function updateRelease() {
@@ -56,6 +58,7 @@ function notify(message: string) {
   toastTimer = setTimeout(() => (toast.hidden = true), 2000);
 }
 for (const button of all('[data-command]')) {
+  button.hidden = false;
   button.onclick = async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.command!);
@@ -66,7 +69,9 @@ for (const button of all('[data-command]')) {
   };
 }
 const viewer = $<HTMLDialogElement>('#viewer');
-const shots = all('.frame img') as HTMLImageElement[];
+const frame = $<HTMLAnchorElement>('.frame');
+const preview = $<HTMLImageElement>('.frame img');
+const large = $<HTMLImageElement>('#large-shot');
 const shotButtons = all('[data-shot]');
 const scrollPane = $('.shot-scroll');
 const zoomButton = $('#zoom');
@@ -91,21 +96,34 @@ viewer.onclose = () => zoom(false);
 let selectedShot = 0;
 function showShot(index: number) {
   zoom(false);
-  selectedShot = (index + shots.length) % shots.length;
-  shots.forEach((shot, i) => {
-    shot.hidden = i !== selectedShot;
-    shot.alt = tr(shot.dataset.alt!, shot.dataset.altZh!);
-    shotButtons[i].setAttribute('aria-pressed', String(!shot.hidden));
-  });
-  const selected = shots[selectedShot];
+  selectedShot = (index + screenshots.length) % screenshots.length;
+  const shot = screenshots[selectedShot];
+  preview.width = shot.width;
+  preview.height = shot.height;
+  if (preview.src !== shot.preview) preview.src = shot.preview;
+  preview.alt = tr(shot.alt, shot.altZh);
+  frame.href = shot.original;
+  shotButtons.forEach((button, i) =>
+    button.setAttribute('aria-pressed', String(i === selectedShot)),
+  );
   $('#shot-name').textContent = shotButtons[selectedShot].textContent;
-  $<HTMLAnchorElement>('#original').href = selected.src;
-  const large = $<HTMLImageElement>('#large-shot');
-  large.src = selected.src;
-  large.alt = selected.alt;
+  $<HTMLAnchorElement>('#original').href = shot.original;
+  large.alt = preview.alt;
+  if (viewer.open) large.src = shot.original;
 }
 shotButtons.forEach((button, i) => (button.onclick = () => showShot(i)));
-$('.frame').onclick = $('#expand').onclick = () => viewer.showModal();
+$('.gallery-controls').hidden = false;
+function openViewer() {
+  large.src = frame.href;
+  viewer.showModal();
+}
+frame.setAttribute('aria-haspopup', 'dialog');
+frame.onclick = (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openViewer();
+};
+$('#expand').onclick = openViewer;
 $('#dismiss').onclick = () => viewer.close();
 $('#previous').onclick = () => showShot(selectedShot - 1);
 $('#next').onclick = () => showShot(selectedShot + 1);
