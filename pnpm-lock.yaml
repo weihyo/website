@@ -186,6 +186,9 @@ catalogs:
     '@astrojs/cloudflare':
       specifier: 15.0.1
       version: 15.0.1
+    '@astrojs/sitemap':
+      specifier: 3.7.8
+      version: 3.7.8
     '@fontsource-variable/dm-sans':
       specifier: 6.0.1
       version: 6.0.1
@@ -234,7 +237,7 @@ importers:
         specifier: 4.0.20
         version: 4.0.20
       '@astrojs/sitemap':
-        specifier: 3.7.8
+        specifier: 'catalog:'
         version: 3.7.8
       '@fontsource-variable/dm-sans':
         specifier: 'catalog:'
@@ -264,6 +267,9 @@ importers:
       '@astrojs/cloudflare':
         specifier: 'catalog:'
         version: 15.0.1(@types/node@24.19.5)(@volar/typescript@2.4.36(typescript@6.0.3))(astro@7.5.5(@types/node@24.19.5)(@volar/typescript@2.4.36(typescript@6.0.3))(typescript@6.0.3)(yaml@2.9.1))(typescript@6.0.3)(workerd@1.20261217.1)(yaml@2.9.1)
+      '@astrojs/sitemap':
+        specifier: 'catalog:'
+        version: 3.7.8
       '@fontsource-variable/dm-sans':
         specifier: 'catalog:'
         version: 6.0.1

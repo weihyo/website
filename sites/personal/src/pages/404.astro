@@ -1,0 +1,35 @@
+---
+import Text from '@weihyo/site/Text.astro';
+import LinkIcon from '../components/LinkIcon.astro';
+import { copy as t, label } from '../i18n';
+import Base from '../layouts/Base.astro';
+---
+
+<Base page="notFound">
+  <figure>
+    <canvas width="490" height="154" role="img" {...label(t.lake.description)}></canvas>
+  </figure>
+  <div class="intro">
+    <h1>
+      404<i>.</i> <Text value={t.notFound} />
+    </h1>
+    <p>
+      <Text value={t.missingPage} />
+    </p>
+    <p>
+      <a class="icon-link" href="/">
+        <Text value={t.backHome} />
+        <LinkIcon name="right" />
+      </a>
+    </p>
+  </div>
+  <script>
+    import { lake } from '../lake';
+    const canvas = document.querySelector('canvas')!;
+    new ResizeObserver(() => {
+      if (!canvas.clientHeight) return;
+      canvas.width = Math.round((canvas.clientWidth / canvas.clientHeight) * canvas.height);
+      lake(canvas, 3)(0);
+    }).observe(canvas);
+  </script>
+</Base>

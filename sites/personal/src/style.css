@@ -164,7 +164,7 @@ nav a {
   font-size: 22px;
   letter-spacing: -1px;
 }
-#theme {
+#theme:not([hidden]) {
   display: grid;
   place-items: center;
   width: 40px;
@@ -185,6 +185,11 @@ nav a {
 }
 main {
   min-height: 65vh;
+}
+@media (scripting: none) {
+  figure:has(canvas) {
+    display: none;
+  }
 }
 figure {
   position: relative;

@@ -12,7 +12,7 @@ The site never reads the visitor's clipboard. Copy buttons write the selected in
 
 ## Downloads and changelog
 
-The site renders bundled data first, then requests one same-origin feed per page.
+The site renders bundled data first, then requests one same-origin feed per page. Without JavaScript the homepage lists installers for all three platforms, and the changelog links directly to the saved releases on GitHub.
 
 - `/api/releases/latest` returns the latest stable GitHub tag, filenames and sizes. Only known packages present in that release get download links. Downloads still go directly to GitHub.
 - `/api/releases` returns public [GitHub releases](https://github.com/weihyo/ropy/releases), including prereleases, ordered by publication time (UTC). Local search includes notes, tags and both languages of the editorial summaries. A link like `/changelog#v0.8.1` opens a specific release.
@@ -25,13 +25,13 @@ From `sites/ropy`, run `node scripts/sync-releases.mjs` to refresh `src/data/rel
 
 ## Content and hosting
 
-- The [logo and screenshots](https://github.com/weihyo/images/tree/main/ropy) load directly from the image repository. Keep [the URLs](src/images.ts) and the image dimensions in the homepage markup in sync.
+- The [logo and screenshots](https://github.com/weihyo/images/tree/main/ropy) load directly from the image repository. Update [the URLs and dimensions](src/images.ts) together. The homepage preloads only the first WebP. The viewer loads the original PNG on demand.
 - The historical search measurement links to its original report. It measures in-memory filtering only.
 
 ## Cloudflare Workers Builds
 
 The [repository build settings](../../README.md#cloudflare-workers-builds) deploy the [`website-ropy` Worker](cloudflare.config.ts) on the custom domain `ropy.weihyo.dev` only in production. Preview builds have no custom domain.
 
-Astro uses server output to include [the release Worker](worker.mjs). The homepage and changelog explicitly opt into prerendering. Keep new pages prerendered: the Worker passes requests outside the two release endpoints to the `ASSETS` binding, not an Astro server renderer.
+Astro uses server output to include [the release Worker](worker.mjs). The homepage, changelog, 404 page and robots.txt explicitly opt into prerendering. Keep canonical URLs free of the generated `.html` suffix. Keep new pages prerendered: the Worker passes requests outside the two release endpoints to the `ASSETS` binding, not an Astro server renderer.
 
 The optional `scripts/flat-preview.mjs` helper stages static assets only for manual uploads. It does not include the API.

@@ -20,23 +20,20 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') menuOpen(false);
 });
-export function localized(refresh: () => void) {
+export function localized(refresh?: () => void) {
   bindPreferences({ language: 'lang', theme: 'theme' }, () => {
     for (const node of all('[data-tip]')) {
       node.title = tr(node.dataset.tip!, node.dataset.tipZh!);
       node.setAttribute('aria-label', node.title);
     }
-    document.title =
-      document.body.dataset.page === 'changelog'
-        ? tr('Changelog — Ropy', '更新日志 — Ropy')
-        : tr('Ropy — Copy anything. Find it again.', 'Ropy — 复制过的，随时找回。');
     $('#language').setAttribute('aria-label', tr('切换到中文', 'Switch to English'));
     $('#theme').setAttribute('aria-label', tr('Toggle color scheme', '切换明暗主题'));
     $('#menu').setAttribute('aria-label', tr('Menu', '菜单'));
     for (const btn of all('[data-command]'))
       btn.setAttribute('aria-label', tr('Copy command', '复制命令'));
-    refresh();
+    refresh?.();
   });
+  $('.options').hidden = false;
 }
 
 export function setVersion(tag: string) {

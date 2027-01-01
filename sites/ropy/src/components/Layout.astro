@@ -1,18 +1,27 @@
 ---
 import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from '@lucide/astro';
+import SEO from '@weihyo/site/SEO.astro';
 import Text from '@weihyo/site/Text.astro';
 import { images } from '../images';
 import Github from './Github.astro';
 import { repository as repo, fallback } from '../release';
 import '../style.css';
-const { journal = false } = Astro.props;
+interface Props {
+  page?: 'home' | 'changelog' | 'notFound';
+}
+const { page = 'home' } = Astro.props;
+const home = page === 'home';
 const ver = fallback.tag_name;
-const title = journal ? 'Changelog — Ropy' : 'Ropy — Copy anything. Find it again.';
-const description = journal
-  ? 'Browse Ropy releases, improvements and fixes for macOS, Windows and Linux.'
-  : 'Search, preview and reuse clipboard history with Ropy, an open-source clipboard manager for macOS, Windows and Linux.';
+const [title, titleZh] = {
+  home: ['Ropy — Copy anything. Find it again.', 'Ropy — 复制过的，随时找回。'],
+  changelog: ['Changelog — Ropy', '更新日志 — Ropy'],
+  notFound: ['Page not found — Ropy', '找不到这个页面 — Ropy'],
+}[page];
+const description = home
+  ? 'Search, preview and reuse clipboard history with Ropy, an open-source clipboard manager for macOS, Windows and Linux.'
+  : 'Browse Ropy releases, improvements and fixes for macOS, Windows and Linux.';
 const links = [
-  [journal ? '/#install' : '#install', 'Download', '下载'],
+  [home ? '#install' : '/#install', 'Download', '下载'],
   ['/changelog', 'Changelog', '更新日志'],
   [repo + '/tree/main/docs', 'Docs', '文档'],
 ];
@@ -23,12 +32,36 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href={new URL(journal ? '/changelog' : '/', Astro.site)} />
-    <meta name="description" content={description} />
+    {page === 'notFound' ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <SEO
+        title={title}
+        pathname={home ? '/' : '/changelog'}
+        description={description}
+        image={images.social}
+        imageAlt="Ropy clipboard history in list and grid views"
+        entity={
+          home
+            ? {
+                '@type': 'SoftwareApplication',
+                name: 'Ropy',
+                image: images.social,
+                applicationCategory: 'UtilitiesApplication',
+                operatingSystem: ['macOS', 'Windows', 'Linux'],
+                offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+                sameAs: repo,
+              }
+            : undefined
+        }
+      />
+    )}
     <meta name="theme-color" content="#fcfcf7" />
-    <title>{title}</title>
+    <title data-en={title} data-zh={titleZh}>
+      {title}
+    </title>
     <link rel="icon" type="image/svg+xml" href={images.logo} />
-    {!journal && <link rel="preload" as="image" href={images.hero} />}
+    {home && <link rel="preload" as="image" href={images.hero} />}
     <script is:inline>
       try {
         const root = document.documentElement;
@@ -39,11 +72,11 @@ const links = [
       } catch {}
     </script>
   </head>
-  <body id="top" data-page={journal ? 'changelog' : 'home'}>
+  <body id="top">
     <div class="mast">
       <header class="shell">
         <div class="brand">
-          <a class="logo" href={journal ? '/' : '#top'}>
+          <a class="logo" href={home ? '#top' : '/'}>
             <img src={images.logo} alt="" width="42" height="42" />
             Ropy
           </a>
@@ -53,13 +86,16 @@ const links = [
         </div>
         <nav id="nav">
           {links.map(([href, en, zh]) => (
-            <a href={href} aria-current={journal && href === '/changelog' ? 'page' : undefined}>
+            <a
+              href={href}
+              aria-current={page === 'changelog' && href === '/changelog' ? 'page' : undefined}
+            >
               <Text en={en} zh={zh} />
               {href.startsWith('http') && <ArrowUpRight />}
             </a>
           ))}
         </nav>
-        <div class="options">
+        <div class="options" hidden>
           <button id="language" lang="zh-CN" aria-label="切换到中文">
             <Languages /> <Text en="中文" zh="EN" />
           </button>
@@ -76,7 +112,7 @@ const links = [
       </header>
       <slot />
       <footer class="shell">
-        <a class="logo" href={journal ? '/' : '#top'}>
+        <a class="logo" href={home ? '#top' : '/'}>
           <img src={images.logo} alt="" width="30" height="30" />
           Ropy
         </a>

@@ -46,4 +46,5 @@ export function bindPreferences(keys: { language: string; theme: string }, refre
   });
   apply(root.lang === 'zh-CN' ? 'zh-CN' : 'en');
   language.hidden = false;
+  theme.hidden = false;
 }
