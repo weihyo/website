@@ -1,0 +1,11 @@
+---
+type Props = { en: string; zh: string } | { value: readonly [zh: string, en: string] };
+
+// Tuple copy is Chinese-first; named product copy is English-first.
+const props = Astro.props;
+const [zh, en] = 'value' in props ? props.value : [props.zh, props.en];
+---
+
+<span data-en={en} data-zh={zh}>
+  {'value' in props ? zh : en}
+</span>

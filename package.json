@@ -1,0 +1,23 @@
+{
+  "name": "weihyo-sites",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @weihyo/personal dev",
+    "dev:ropy": "pnpm --filter @weihyo/ropy dev",
+    "build": "pnpm -r run build",
+    "build:personal": "pnpm --filter @weihyo/personal build",
+    "build:ropy": "pnpm --filter @weihyo/ropy build",
+    "check:workers": "pnpm --filter './sites/*' exec cf deploy --prebuilt --dry-run --no-provision && node --test scripts/worker-build.test.ts",
+    "check": "vp check --deny-warnings && pnpm -r run check && pnpm -r run test",
+    "test": "pnpm -r run test",
+    "fmt": "vp fmt"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "^24.0.0",
+    "typescript": "6.0.3",
+    "vite-plus": "1.12.0"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

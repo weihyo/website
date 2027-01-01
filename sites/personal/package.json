@@ -1,0 +1,27 @@
+{
+  "name": "@weihyo/personal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "cf build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "catalog:",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/dm-sans": "catalog:",
+    "@fontsource-variable/newsreader": "6.0.2",
+    "@weihyo/site": "workspace:*",
+    "astro": "catalog:",
+    "pagefind": "1.6.0",
+    "simple-icons": "16.42.0"
+  },
+  "devDependencies": {
+    "cf": "catalog:"
+  }
+}

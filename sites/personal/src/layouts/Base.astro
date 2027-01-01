@@ -1,0 +1,135 @@
+---
+import '../style.css';
+import LinkIcon from '../components/LinkIcon.astro';
+import Text from '@weihyo/site/Text.astro';
+import { copy as t, label } from '../i18n';
+
+interface Props {
+  page: 'home' | 'projects' | 'about';
+}
+const { page } = Astro.props;
+const links = ['projects', 'about'] as const;
+const heading = page === 'projects' ? t.openSource : page === 'about' ? t.about : null;
+const title = heading ? heading.map((text) => text + ' · weihyo') : ['weihyo'];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title data-zh={title[0]} data-en={title[1]}>
+      {title[0]}
+    </title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://raw.githubusercontent.com/weihyo/images/main/website/lake.svg"
+    />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('mode') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('language') === 'en') {
+          document.documentElement.lang = 'en';
+          const title = document.querySelector('title[data-en]');
+          if (title) document.title = title.dataset.en;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <nav {...label(t.nav)}>
+      <a class="logo" href="/" {...label(t.home)}>
+        <img
+          src="https://raw.githubusercontent.com/weihyo/images/main/website/avatar.jpg"
+          width="36"
+          height="36"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.setAttribute('hidden', '')"
+        />
+        weihyo
+      </a>
+      {links.map((key) => (
+        <a href={`/${key}/`} aria-current={page === key ? 'page' : undefined}>
+          <Text value={t[key]} />
+        </a>
+      ))}
+      <button
+        id="language"
+        type="button"
+        lang="en"
+        hidden
+        title={t.switchLanguage[0]}
+        {...label(t.switchLanguage)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 5h12M8 2v3m3 0c0 5-4 10-9 12m3-9c1.2 3.3 3.1 5.6 6 7m1 6 5-12 5 12m-8.3-4h6.6" />
+        </svg>
+        <Text value={t.language} />
+      </button>
+      <button id="theme" {...label(t.theme)} title={t.theme[0]}>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path class="moon" d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11ZM18 3v4m-2-2h4" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+          </g>
+        </svg>
+      </button>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} weihyo</span>
+      <a class="icon-link" href="https://github.com/weihyo">
+        <LinkIcon name="github" /> GitHub
+      </a>
+      <a class="icon-link" href="#top">
+        <Text value={t.top} />
+        <LinkIcon name="up" />
+      </a>
+    </footer>
+    <script>
+      import { bindPreferences, tr } from '@weihyo/site/preferences';
+
+      const labels = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-label-en]'),
+        (node) => ({
+          node,
+          zh: node.getAttribute('aria-label')!,
+        }),
+      );
+      bindPreferences({ language: 'language', theme: 'mode' }, () => {
+        for (const { node, zh } of labels) {
+          const label = tr(node.dataset.labelEn!, zh);
+          node.setAttribute('aria-label', label);
+          if (node.hasAttribute('title')) node.title = label;
+        }
+        document.dispatchEvent(new Event('site-language-change'));
+      });
+    </script>
+  </body>
+</html>

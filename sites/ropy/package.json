@@ -1,0 +1,24 @@
+{
+  "name": "@weihyo/ropy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "test": "node --test test/*.test.mjs",
+    "prebuild": "pnpm test",
+    "build": "cf build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "catalog:",
+    "@fontsource-variable/dm-sans": "catalog:",
+    "@fontsource-variable/jetbrains-mono": "^5.2.0",
+    "@lucide/astro": "1.97.0",
+    "@weihyo/site": "workspace:*",
+    "astro": "catalog:"
+  },
+  "devDependencies": {
+    "cf": "catalog:"
+  }
+}

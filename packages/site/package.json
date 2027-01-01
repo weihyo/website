@@ -1,0 +1,15 @@
+{
+  "name": "@weihyo/site",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./preferences": "./src/preferences.ts",
+    "./Text.astro": "./src/Text.astro"
+  },
+  "devDependencies": {
+    "astro": "catalog:"
+  },
+  "peerDependencies": {
+    "astro": "^7.5.5"
+  }
+}

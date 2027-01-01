@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkIcon from '../components/LinkIcon.astro';
+import Projects from '../components/Projects.astro';
+import Text from '@weihyo/site/Text.astro';
+import { copy as t } from '../i18n';
+---
+
+<Base page="projects">
+  <section class="pageTitle">
+    <h1>
+      <Text value={t.openSource} />
+    </h1>
+    <a class="icon-link" href="https://github.com/weihyo?tab=repositories">
+      <LinkIcon name="github" /> GitHub
+    </a>
+  </section>
+  <p>
+    <Text value={t.projectIntro} />
+  </p>
+  <Projects detail />
+</Base>

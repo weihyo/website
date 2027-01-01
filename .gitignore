@@ -1,0 +1,9 @@
+.astro/
+dist/
+node_modules/
+.wrangler/
+.cloudflare/
+.dev.vars*
+.env*
+.DS_Store
+preview/

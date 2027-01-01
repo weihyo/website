@@ -1,0 +1,16 @@
+packages:
+  - sites/*
+  - packages/*
+
+catalog:
+  astro: 7.5.5
+  '@fontsource-variable/dm-sans': 6.0.1
+  '@astrojs/cloudflare': 15.0.1
+  cf: 1.4.0
+
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+
+allowBuilds:
+  esbuild: true
+  workerd: true
