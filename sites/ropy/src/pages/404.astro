@@ -1,0 +1,60 @@
+---
+export const prerender = true;
+import { ClipboardX, ArrowLeft } from '@lucide/astro';
+import Text from '@weihyo/site/Text.astro';
+import Layout from '../components/Layout.astro';
+---
+
+<Layout page="notFound">
+  <main class="shell missing">
+    <div class="code">
+      <ClipboardX size={32} /> 404
+    </div>
+    <h1>
+      <Text en="Page not found" zh="找不到这个页面" />
+    </h1>
+    <p>
+      <Text en="Check the address or head back to Ropy." zh="请检查网址，或返回 Ropy 首页。" />
+    </p>
+    <div class="actions">
+      <a class="primary" href="/">
+        <ArrowLeft />
+        <Text en="Back to Ropy" zh="返回首页" />
+      </a>
+      <a class="secondary" href="/changelog">
+        <Text en="Changelog" zh="更新日志" />
+      </a>
+    </div>
+  </main>
+  <script>
+    import { localized } from '../site';
+    localized();
+  </script>
+</Layout>
+
+<style>
+  .missing {
+    min-height: 65vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: 600 24px var(--mono);
+    color: var(--teal);
+  }
+  p {
+    color: var(--muted);
+    font-size: 18px;
+  }
+  .actions {
+    margin-top: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

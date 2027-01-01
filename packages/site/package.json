@@ -4,6 +4,8 @@
   "type": "module",
   "exports": {
     "./preferences": "./src/preferences.ts",
+    "./robots": "./src/robots.ts",
+    "./SEO.astro": "./src/SEO.astro",
     "./Text.astro": "./src/Text.astro"
   },
   "devDependencies": {

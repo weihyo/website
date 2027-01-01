@@ -5,6 +5,12 @@ export const copy = {
   home: ['weihyo 首页', 'weihyo home'],
   projects: ['项目', 'Projects'],
   about: ['关于', 'About'],
+  notFound: ['找不到这个页面', 'Page not found'],
+  missingPage: [
+    '这个链接可能已经失效，或者地址写错了。',
+    'The link may be out of date, or the address may be incorrect.',
+  ],
+  backHome: ['返回首页', 'Back home'],
   theme: ['切换网页明暗模式', 'Toggle light and dark mode'],
   top: ['回顶部', 'Back to top'],
   switchLanguage: ['Switch to English', '切换到中文'],

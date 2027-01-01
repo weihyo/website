@@ -7,6 +7,7 @@ export default defineConfig(({ isPreview }) => ({
     entrypoint: './worker.mjs',
     env: { ASSETS: bindings.assets() },
     domains: isPreview ? [] : ['ropy.weihyo.dev'],
+    assets: { notFoundHandling: '404-page' },
     workersDev: true,
     previewUrls: true,
   },

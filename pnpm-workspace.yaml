@@ -6,6 +6,7 @@ catalog:
   astro: 7.5.5
   '@fontsource-variable/dm-sans': 6.0.1
   '@astrojs/cloudflare': 15.0.1
+  '@astrojs/sitemap': 3.7.8
   cf: 1.4.0
 
 overrides:

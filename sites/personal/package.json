@@ -13,7 +13,7 @@
     "@astrojs/cloudflare": "catalog:",
     "@astrojs/mdx": "8.2.1",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.8",
+    "@astrojs/sitemap": "catalog:",
     "@fontsource-variable/dm-sans": "catalog:",
     "@fontsource-variable/newsreader": "6.0.2",
     "@weihyo/site": "workspace:*",
